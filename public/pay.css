@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Texnoqurilma — to'lov sahifasi (test rejimi)
+   Karta + QR + chek yuklash. theme.css neon o'zgaruvchilaridan foydalanadi.
+   ========================================================================== */
+[hidden]{display:none!important}
+body.paypage{
+  margin:0;min-height:100vh;font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#e8fbff;background:#04060c;-webkit-font-smoothing:antialiased;
+}
+.pay-wrap{width:min(1080px,calc(100% - 28px));margin-inline:auto}
+
+/* ---- sarlavha ---- */
+.pay-head{
+  position:sticky;top:0;z-index:20;padding:14px 0;
+  background:rgba(3,7,14,.82);border-bottom:1px solid rgba(0,229,255,.22);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 10px 34px rgba(0,0,0,.5);
+}
+.pay-head .pay-wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pay-head .logo{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+  font-family:Unbounded,Onest,sans-serif;font-weight:600;font-size:1rem;letter-spacing:.03em;
+}
+.pay-head .logo i{display:block;border-radius:2px}
+.pay-tag{
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.16em;color:var(--lime);
+  border:1px solid rgba(182,255,61,.4);border-radius:4px;padding:6px 10px;
+  box-shadow:0 0 16px rgba(182,255,61,.16);white-space:nowrap;
+}
+
+/* ---- asosiy joylashuv ---- */
+.pay-main{padding:26px 0 52px}
+.pay-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:16px;align-items:start}
+.pay-card{
+  position:relative;padding:22px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(8,15,28,.94),rgba(5,10,20,.97));
+  border:1px solid rgba(0,229,255,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.pay-card::before,.pay-card::after{
+  content:"";position:absolute;width:16px;height:16px;pointer-events:none;
+  border-color:rgba(0,240,255,.7);border-style:solid;
+}
+.pay-card::before{left:-1px;top:-1px;border-width:1px 0 0 1px;border-radius:4px 0 0 0}
+.pay-card::after{right:-1px;bottom:-1px;border-width:0 1px 1px 0;border-radius:0 0 4px 0}
+
+.pay-eyebrow{
+  margin:0 0 4px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:#7d97b6;
+}
+.pay-number{font-family:Unbounded,Onest,sans-serif;font-size:clamp(1.25rem,3vw,1.7rem);margin:0 0 6px;letter-spacing:.04em}
+.pay-sum{margin:0 0 16px;font-family:var(--f-mono);font-size:1.35rem;font-weight:700;color:var(--neon);text-shadow:0 0 18px rgba(0,229,255,.45)}
+.pay-h2{font-family:Unbounded,Onest,sans-serif;font-size:.92rem;letter-spacing:.05em;text-transform:uppercase;margin:0 0 10px;color:#f2feff}
+.pay-hint{margin:0 0 14px;font-size:.86rem;line-height:1.5;color:#9fb8d6}
+
+.pay-items{list-style:none;margin:0;padding:0;border-top:1px dashed rgba(0,229,255,.18)}
+.pay-items li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(0,229,255,.12);font-size:.9rem}
+.pay-items li span{color:#d5ecfa;min-width:0}
+.pay-items li em{font-style:normal;color:#8ba3c7;font-size:.8rem}
+.pay-items li b{font-family:var(--f-mono);font-weight:600;color:#e8fbff;white-space:nowrap}
+.pay-addr{margin:14px 0 0;font-size:.86rem;line-height:1.5;color:#b7d2ea}
+.pay-addr span{margin-right:5px;color:var(--magenta)}
+
+/* ---- admin qo'shgan to'lov kartasi: Terminator uslubi ---- */
+.bankcard{
+  --t-red:#ff2f22;--t-red-soft:rgba(255,47,34,.55);--t-steel:#d7e0ea;
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  min-height:200px;padding:18px 20px 20px;border-radius:14px;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(130% 100% at 88% 0%,rgba(255,40,24,.32) 0%,rgba(255,40,24,.07) 38%,transparent 62%),
+    radial-gradient(90% 80% at 0% 100%,rgba(120,150,180,.14) 0%,transparent 55%),
+    linear-gradient(118deg,#04060a 0%,#141b24 34%,#0a0e14 58%,#241012 82%,#090a0d 100%);
+  border:1px solid rgba(255,64,48,.45);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.055),
+    inset 0 0 46px rgba(255,40,24,.12),
+    0 0 26px rgba(255,34,22,.16),
+    0 18px 40px rgba(0,0,0,.55);
+}
+.bankcard::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background:
+    repeating-linear-gradient(105deg,rgba(255,255,255,.055) 0 1px,transparent 1px 4px),
+    linear-gradient(118deg,transparent 34%,rgba(255,255,255,.16) 46%,rgba(255,255,255,.02) 50%,transparent 58%);
+  mix-blend-mode:screen;
+}
+.bankcard::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:5px;pointer-events:none;
+  background:repeating-linear-gradient(135deg,rgba(255,47,34,.65) 0 7px,transparent 7px 14px);
+  opacity:.5;
+}
+.bankcard__grid{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:
+    linear-gradient(rgba(255,60,45,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,60,45,.09) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.35) 58%,transparent 92%);
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.35) 58%,transparent 92%);
+}
+.bankcard__scan{
+  position:absolute;left:0;right:0;top:0;height:2px;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,60,40,.95) 20%,#ffb3a8 50%,rgba(255,60,40,.95) 80%,transparent);
+  box-shadow:0 0 14px rgba(255,40,20,.85);
+  animation:bankScan 4.5s linear infinite;
+}
+@keyframes bankScan{
+  0%{top:0;opacity:0}
+  8%{opacity:.85}
+  52%{top:100%;opacity:.55}
+  64%{opacity:0}
+  100%{top:100%;opacity:0}
+}
+.bankcard__top{display:flex;align-items:center;gap:11px;min-width:0}
+.bankcard__eye{
+  position:relative;flex:0 0 42px;width:42px;height:42px;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%,#2a0303 0 34%,#7c0803 52%,#2c0505 67%,#0a0c10 70%,#161b22 78%,#05070a 100%);
+  box-shadow:
+    0 0 0 2px rgba(196,208,222,.28),
+    0 0 0 5px rgba(6,8,12,.92),
+    0 0 0 6px rgba(255,60,40,.22),
+    0 0 18px rgba(255,40,20,.5),
+    inset 0 0 12px rgba(0,0,0,.9);
+}
+.bankcard__eye::before{
+  content:"";position:absolute;inset:7px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#ff8a70 0 12%,#ff2f1c 30%,#a30d04 58%,#210202 100%);
+  box-shadow:inset 0 0 8px #000,0 0 12px rgba(255,45,30,.7);
+}
+.bankcard__eye::after{
+  content:"";position:absolute;inset:2px;border-radius:50%;
+  border:1px solid rgba(220,230,240,.4);border-top-color:transparent;border-bottom-color:rgba(255,90,70,.7);
+  animation:bankEyeSpin 9s linear infinite;
+}
+.bankcard__eye i{
+  position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
+  background:#fff;box-shadow:0 0 8px 3px #ff3a22,0 0 20px 7px rgba(255,40,20,.55);
+  animation:bankEyePulse 2.8s ease-in-out infinite;
+}
+@keyframes bankEyeSpin{to{transform:rotate(360deg)}}
+@keyframes bankEyePulse{0%,100%{opacity:.75;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+.bankcard__brand{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1}
+.bankcard__brand b{
+  font-family:Unbounded,Onest,sans-serif;font-size:.86rem;letter-spacing:.14em;color:#f3f7fb;
+  text-shadow:0 0 12px rgba(255,255,255,.3);
+}
+.bankcard__brand span{
+  font-family:var(--f-mono);font-size:.5rem;letter-spacing:.26em;text-transform:uppercase;
+  color:#ff6d5a;text-shadow:0 0 10px rgba(255,50,30,.6);white-space:nowrap;
+}
+.bankcard__bank{
+  margin-left:auto;max-width:42%;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;text-align:right;color:#a9b8ca;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.bankcard__mid{display:flex;align-items:center;gap:11px;min-width:0;margin:17px 0 15px;position:relative;z-index:1}
+.bankcard__chip{
+  flex:0 0 auto;width:34px;height:24px;border-radius:5px;
+  background:linear-gradient(135deg,#ffe2ad 0%,#c98d3d 42%,#8a5a1e 62%,#4c2f0c 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.4),
+    0 0 10px rgba(255,120,60,.25);
+}
+.bankcard__num{
+  margin:0;min-width:0;font-family:var(--f-mono);font-size:clamp(.96rem,3vw,1.26rem);font-weight:600;
+  letter-spacing:.09em;white-space:nowrap;
+  background:linear-gradient(180deg,#ffffff 0%,#d9e2ec 46%,#9aa9bb 58%,#e8eef5 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(255,70,50,.35));
+}
+.bankcard__bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.bankcard__holder{
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+  font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#eef4fa;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.bankcard__holder small{
+  font-size:.48rem;letter-spacing:.22em;color:#8fa1b6;text-transform:uppercase;
+}
+.bankcard__copy{
+  flex:0 0 auto;padding:7px 11px;border-radius:7px;cursor:pointer;
+  border:1px solid rgba(255,72,54,.5);background:rgba(255,50,34,.1);color:#ff9b8c;
+  font-family:Onest,sans-serif;font-size:.74rem;font-weight:600;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.bankcard__copy:hover{background:rgba(255,50,34,.2);border-color:#ff5a45;color:#ffd3cb}
+.bankcard__copy.ok{border-color:rgba(182,255,61,.5);background:rgba(182,255,61,.14);color:var(--lime)}
+@media (prefers-reduced-motion:reduce){
+  .bankcard__scan,.bankcard__eye::after,.bankcard__eye i{animation:none}
+}
+.pay-alert{
+  margin-top:14px;padding:13px 15px;border-radius:10px;line-height:1.55;font-size:.85rem;
+  border:1px solid rgba(255,176,32,.34);background:rgba(255,176,32,.08);color:#ffd79a;
+}
+.pay-alert a{color:var(--neon)}
+.pay-warn{
+  margin:0 0 18px;padding:12px 14px;border-radius:10px;line-height:1.55;font-size:.84rem;
+  border:1px solid rgba(255,46,136,.38);background:rgba(255,46,136,.09);color:#ffb3cd;
+}
+.pay-warn b{color:#ff79b1}
+
+/* ---- QR ---- */
+.pay-qr{display:flex;align-items:center;gap:14px;margin-top:18px}
+.pay-qr__code{flex:0 0 132px;padding:8px;border-radius:10px;background:#fff;box-shadow:0 0 22px rgba(0,229,255,.22)}
+.pay-qr__code svg{display:block;width:100%;height:auto}
+.pay-qr p{margin:0;font-size:.82rem;line-height:1.5;color:#9fb8d6}
+.pay-qr b{color:var(--neon)}
+
+/* ---- oqim ---- */
+.pay-flow{margin-top:16px}
+.pay-flow__head{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.pay-flow__head:not(:first-child){margin-top:22px;padding-top:20px;border-top:1px dashed rgba(0,229,255,.16)}
+.pay-step{
+  display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px;border-radius:50%;
+  font-family:var(--f-mono);font-size:.72rem;font-weight:700;color:#021016;
+  background:linear-gradient(135deg,var(--neon),var(--lime));box-shadow:0 0 16px rgba(0,229,255,.4);
+}
+.providers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.provider{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:12px 14px;
+  border:1px solid rgba(0,229,255,.24);border-radius:12px;cursor:pointer;text-align:left;
+  background:rgba(3,9,18,.7);color:#e8fbff;font-family:Onest,sans-serif;transition:border-color .18s,box-shadow .18s,background .18s;
+}
+.provider b{font-family:Unbounded,Onest,sans-serif;font-size:.9rem;letter-spacing:.04em}
+.provider span{font-size:.74rem;color:#8ba3c7}
+.provider:hover{border-color:rgba(0,229,255,.5);background:rgba(0,229,255,.06)}
+.provider[aria-pressed=true],
+.provider[aria-pressed=true]:hover,
+.provider[aria-pressed=true]:focus,
+.provider[aria-pressed=true]:active,
+.provider.is-selected,
+.provider.is-selected:hover,
+.provider.is-selected:focus,
+.provider.is-selected:active{
+  border-color:var(--neon)!important;
+  background:linear-gradient(135deg,rgba(0,229,255,.22),rgba(0,229,255,.12))!important;
+  box-shadow:0 0 0 2px rgba(0,229,255,.55),0 0 32px rgba(0,229,255,.35)!important;
+  color:#fff!important;
+  transform:none!important;
+}
+.provider[aria-pressed=true] span,
+.provider[aria-pressed=true]:hover span,
+.provider.is-selected span,
+.provider.is-selected:hover span{color:#e8ffff!important}
+.provider[aria-pressed=true] b,
+.provider[aria-pressed=true]:hover b,
+.provider.is-selected b,
+.provider.is-selected:hover b{color:var(--neon)!important;text-shadow:0 0 14px rgba(0,245,255,.45)}
+.provider--off{opacity:.5;cursor:not-allowed;border-color:rgba(255,46,136,.3);background:rgba(255,46,136,.05)}
+.provider--off:hover{border-color:rgba(255,46,136,.3);background:rgba(255,46,136,.05)}
+.provider__zero{
+  display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;vertical-align:middle;
+  font-family:var(--f-mono);font-size:.6rem;color:#fff;background:var(--magenta);
+}
+.provider--off b{color:#ff9ac3}
+
+/* ---- chek yuklash ---- */
+.upload{
+  position:relative;display:flex;align-items:center;gap:14px;padding:16px;
+  border:1px dashed rgba(0,229,255,.42);border-radius:12px;cursor:pointer;
+  background:rgba(0,229,255,.035);transition:border-color .18s,background .18s;
+}
+.upload:hover,.upload:focus-within{border-color:var(--neon);background:rgba(0,229,255,.07)}
+.upload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.upload__icon{
+  display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:10px;
+  font-size:1.45rem;line-height:1;color:var(--neon);border:1px solid rgba(0,229,255,.35);
+  background:rgba(0,229,255,.08);box-shadow:0 0 16px rgba(0,229,255,.14);
+}
+.upload__text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.upload__text b{font-size:.9rem;color:#f2feff}
+.upload__text small{font-size:.76rem;color:#8ba3c7}
+.receipt{margin-top:10px;padding:10px 12px;border-radius:9px;border:1px solid rgba(182,255,61,.28);background:rgba(182,255,61,.07);font-size:.84rem;color:#d9ffaf;overflow-wrap:anywhere}
+.receipt a{color:var(--lime);font-weight:600}
+.pay-msg{margin:10px 0 0;min-height:1.15em;font-size:.83rem;color:#bff7ff}
+.pay-msg.bad{color:#ff8fb3}
+.pay-btn{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:14px;
+  padding:12px 18px;border:0;border-radius:11px;cursor:pointer;text-decoration:none;
+  font-family:Onest,sans-serif;font-size:1rem;font-weight:700;color:#021016;
+  background:linear-gradient(135deg,var(--neon),#2b6cff);
+  box-shadow:0 0 26px rgba(0,229,255,.32);transition:filter .18s,box-shadow .18s;
+}
+.pay-btn:hover{filter:brightness(1.08);box-shadow:0 0 34px rgba(0,229,255,.45)}
+.pay-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;filter:grayscale(.25)}
+.pay-btn--ghost{background:transparent;color:var(--neon);border:1px solid rgba(0,229,255,.45);box-shadow:none}
+.pay-btn--ghost:hover{background:rgba(0,229,255,.08)}
+.pay-fine{margin:12px 0 0;font-size:.76rem;line-height:1.5;color:#7d97b6;text-align:center}
+
+/* ---- yakuniy holat ---- */
+.pay-done{
+  margin-top:16px;padding:34px 24px;text-align:center;border-radius:16px;
+  background:linear-gradient(180deg,rgba(8,20,16,.94),rgba(5,10,20,.97));
+  border:1px solid rgba(182,255,61,.28);box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.pay-done__badge{
+  display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
+  font-size:2rem;font-weight:700;color:#021016;background:var(--lime);box-shadow:0 0 34px rgba(182,255,61,.5);
+}
+.pay-done__badge--bad{background:var(--magenta);color:#fff;box-shadow:0 0 34px rgba(255,46,136,.45)}
+.pay-done h1{font-family:Unbounded,Onest,sans-serif;font-size:clamp(1.2rem,3vw,1.6rem);margin:0 0 10px;color:#f2feff}
+.pay-done p{margin:0 auto;max-width:56ch;line-height:1.6;font-size:.92rem;color:#b7d2ea}
+.pay-done__actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.pay-done__actions .pay-btn{width:auto;min-width:190px;margin-top:0}
+
+/* ---- pastki qator ---- */
+.pay-foot{padding:18px 0 28px;border-top:1px solid rgba(0,229,255,.12);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.04em;color:#7d97b6}
+.pay-foot a{color:var(--neon);text-decoration:none}
+.pay-foot a:hover{text-decoration:underline}
+
+@media (max-width:820px){
+  .pay-grid{grid-template-columns:1fr}
+  .pay-main{padding-top:18px}
+}
+@media (max-width:520px){
+  .pay-card{padding:17px;border-radius:13px}
+  .pay-qr{flex-direction:column;align-items:flex-start}
+  .pay-qr__code{flex-basis:auto;width:150px}
+  .providers{grid-template-columns:1fr}
+  .pay-done{padding:26px 17px}
+  .pay-done__actions .pay-btn{width:100%}
+  .pay-head .logo{font-size:.9rem}
+}

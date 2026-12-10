@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#111}
+#wrap{position:relative;width:100vw;height:100vh;overflow:hidden}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.m{position:absolute;top:0;bottom:0;width:1px}
+.m span{position:absolute;top:2px;font:bold 11px monospace;color:#ff0;background:#000;padding:0 2px;white-space:nowrap}
+</style><div id="wrap"><img src="/data/uploads/qimg-c7a1a68cdaf74f84394d.jpg"></div>
+<script>
+const w=document.getElementById('wrap');
+[[122,'a 0.11'],[646,'b 0.587'],[656,'c 0.596'],[977,'d 0.888']].forEach(([x,label],i)=>{
+  const d=document.createElement('div');d.className='m';
+  d.style.left=(x/1100*100)+'%';d.style.background=i%2?'#f0f':'#0ff';
+  const s=document.createElement('span');s.textContent=label;s.style.left='2px';d.appendChild(s);
+  w.appendChild(d);
+});
+</script>

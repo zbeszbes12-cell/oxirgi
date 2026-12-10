@@ -1,0 +1,21 @@
+{
+  "when": "2026-12-05T04:08:24.899Z",
+  "ok": 1,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 140.9,
+  "items": [
+    {
+      "slug": "gen-0800",
+      "ok": true,
+      "image": "/uploads/qimg-542a30433e8a69ed8f3c.jpg",
+      "source": "Yandex",
+      "query": "Apple USB-C Adapter",
+      "title": "Сетевое зарядное устройство Для устройств Apple 9gwdids9, 30 Вт, USB Type-C, Power Delivery купить c доставкой на OZON п",
+      "hash": "542a30433e8a69ed8f3c3305418a2c5750cbc0c2",
+      "bytes": 30692,
+      "tries": 12,
+      "ms": 140775
+    }
+  ]
+}

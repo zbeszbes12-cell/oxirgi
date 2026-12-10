@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out">measuring</pre>
+<script>
+function cornerColor(px,w,h){let r=0,g=0,b=0,n=0;const add=(x,y)=>{const o=(y*w+x)*4;r+=px[o];g+=px[o+1];b+=px[o+2];n++;};
+for(let dy=0;dy<3;dy++)for(let dx=0;dx<3;dx++){add(dx,dy);add(w-1-dx,dy);add(dx,h-1-dy);add(w-1-dx,h-1-dy);}return[r/n,g/n,b/n];}
+function run(img){
+ const nw=img.naturalWidth,nh=img.naturalHeight,k=Math.min(1,1100/Math.max(nw,nh));
+ const w=Math.round(nw*k),h=Math.round(nh*k);
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
+ const px=ctx.getImageData(0,0,w,h).data;const bg=cornerColor(px,w,h);
+ const isBg=i=>{const o=i*4;const r=px[o],g=px[o+1],b=px[o+2];
+   if(r<200||g<200||b<200)return false;
+   return Math.abs(r-bg[0])<30&&Math.abs(g-bg[1])<30&&Math.abs(b-bg[2])<30;};
+ const y0=Math.round(h*0.05),y1=Math.round(h*0.95);
+ const rows=y1-y0;const prof=[];
+ for(let x=Math.round(w*0.18);x<=Math.round(w*0.82);x++){
+   let n=0;for(let y=y0;y<y1;y++)if(!isBg(y*w+x))n++;
+   prof.push([x,+(n/rows).toFixed(3)]);
+ }
+ // print compact: only local minima region
+ return {bg:bg.map(Math.round),w,h,prof:prof.filter((_,i)=>i%8===0)};
+}
+const img=new Image();
+img.onload=()=>{document.getElementById('out').textContent='JSON:'+JSON.stringify(run(img));};
+img.onerror=()=>{document.getElementById('out').textContent='JSON:{"error":"load"}';};
+img.src='/data/uploads/qimg-c7a1a68cdaf74f84394d.jpg';
+</script>

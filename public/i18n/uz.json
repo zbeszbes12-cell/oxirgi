@@ -1,0 +1,726 @@
+{
+  "lang": "uz",
+  "currency": "so'm",
+  "brand": {
+    "name": "Texnoqurilma",
+    "tagline": "Kerakli qurilma tez yetib keladi"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "homeShort": "Bosh",
+    "catalog": "Katalog",
+    "orders": "Buyurtmalarim",
+    "ordersShort": "Buyurtma",
+    "advice": "AI maslahat",
+    "adviceShort": "AI",
+    "cart": "Savat",
+    "search": "Qidirish",
+    "searchPlaceholder": "Smartfon, naushnik, zaryadlovchi",
+    "language": "Til",
+    "skip": "Asosiy qismga o'tish",
+    "info": "Ma'lumot",
+    "info360": "3D va 360° ko'rinish mavjud mahsulotlar — kartadagi «360°» tugmasi orqali ochiladi",
+    "menu": "Menyu",
+    "help": "Yordam"
+  },
+  "hero": {
+    "title": "Yangi qurilma tez va ishonchli yetib keladi",
+    "text": "Smartfon, audio, aqlli soat va aksessuarlar. Butun O'zbekiston bo'ylab yetkazamiz.",
+    "cta": "Katalogni ochish",
+    "ctaSecondary": "Chegirmalar",
+    "badge": "100 000 so'mdan ortiq buyurtmalarga yetkazish tekin"
+  },
+  "categories": {
+    "title": "Kategoriyalar",
+    "phones": "Smartfonlar va planshetlar",
+    "accessories": "Aksessuarlar",
+    "audio": "Audio",
+    "watches": "Aqlli soatlar va brasletlar",
+    "smarthome": "Smart home",
+    "pc": "Kompyuter aksessuarlari",
+    "gaming": "Gaming aksessuarlari"
+  },
+  "sections": {
+    "popular": "Ommabop mahsulotlar",
+    "sale": "Chegirmadagi mahsulotlar",
+    "seeAll": "Hammasini ko'rish"
+  },
+  "benefits": {
+    "title": "Nega Texnoqurilma",
+    "items": [
+      {
+        "title": "Original mahsulotlar",
+        "text": "Kafolat shartlari Kafolat va qaytarish sahifasida yozilgan."
+      },
+      {
+        "title": "Butun O'zbekiston bo'ylab yetkazish",
+        "text": "100 000 so'mdan ortiq buyurtmalarga yetkazish tekin."
+      },
+      {
+        "title": "Onlayn to'lov",
+        "text": "Payme yoki Click orqali xavfsiz to'laysiz. Karta ma'lumotlaringiz bizda saqlanmaydi."
+      },
+      {
+        "title": "Savolingizga tez javob",
+        "text": "Telegramda yozing, buyurtma holatini aniqlab beramiz."
+      }
+    ]
+  },
+  "badges": {
+    "sale": "Chegirma",
+    "out": "Sotuvda yo'q"
+  },
+  "card": {
+    "new": "Yangi",
+    "out": "Sotuvda yo'q",
+    "low": "Ombor: {n} ta",
+    "inStock": "Sotuvda bor",
+    "favAdd": "Sevimlilarga qo'shish",
+    "favRemove": "Sevimlilardan olib tashlash",
+    "favAdded": "Sevimlilarga qo'shildi",
+    "favRemoved": "Sevimlilardan olib tashlandi",
+    "quick": "Tez ko'rish",
+    "month": "{n} oyga: {sum}/oy",
+    "details": "Batafsil"
+  },
+  "catalog": {
+    "title": "Katalog",
+    "all": "Barcha mahsulotlar",
+    "found": "{n} ta mahsulot",
+    "freeHint": "{sum}dan ortiq buyurtmaga yetkazish tekin",
+    "breadcrumb": "Sahifa manzili",
+    "active": "Tanlangan:",
+    "clearAll": "Hammasini tozalash",
+    "removeFilter": "Filtrni olib tashlash",
+    "newOnly": "Faqat yangi kelganlar",
+    "view": "Ko'rinish",
+    "viewGrid": "To'r ko'rinishi",
+    "viewList": "Ro'yxat ko'rinishi",
+    "showMore": "Yana {n} ta ko'rsatish",
+    "shown": "{a} / {n} ta ko'rsatildi",
+    "upto": "{sum} gacha",
+    "fromPrice": "{sum}dan",
+    "filters": "Filtrlar",
+    "category": "Kategoriya",
+    "price": "Narx, so'm",
+    "priceFrom": "dan",
+    "priceTo": "gacha",
+    "brand": "Brend",
+    "availability": "Mavjudligi",
+    "inStockOnly": "Faqat sotuvdagilar",
+    "onSaleOnly": "Faqat chegirmadagilar",
+    "apply": "Natijalarni ko'rsatish",
+    "reset": "Filtrlarni tozalash",
+    "close": "Yopish",
+    "sortBy": "Saralash",
+    "sort": {
+      "popular": "Ommabop",
+      "cheap": "Avval arzonlari",
+      "expensive": "Avval qimmatlari",
+      "new": "Yangi kelganlar",
+      "discount": "Katta chegirma"
+    },
+    "searchResults": "«{q}» bo'yicha natijalar",
+    "empty": {
+      "title": "Hech narsa topilmadi",
+      "text": "Filtrlarni o'zgartiring yoki boshqa so'z bilan qidiring.",
+      "cta": "Filtrlarni tozalash"
+    }
+  },
+  "product": {
+    "brand": "Brend",
+    "sku": "Artikul",
+    "inStock": "Sotuvda bor",
+    "lowStock": "Omborda {n} ta qoldi",
+    "outOfStock": "Hozir sotuvda yo'q",
+    "color": "Rang",
+    "addToCart": "Savatga qo'shish",
+    "buyNow": "Tezkor buyurtma",
+    "added": "Savatga qo'shildi",
+    "benefits": "Afzalliklari",
+    "specs": "Xususiyatlari",
+    "delivery": {
+      "title": "Yetkazish",
+      "text": "Butun O'zbekiston bo'ylab. 100 000 so'mdan ortiq buyurtmalarga tekin."
+    },
+    "warranty": {
+      "title": "Kafolat va qaytarish",
+      "text": "Shartlar bilan «Kafolat va qaytarish» sahifasida tanishing."
+    },
+    "similar": "O'xshash mahsulotlar",
+    "back": "Katalogga qaytish",
+    "notFound": "Mahsulot topilmadi"
+  },
+  "view360": {
+    "open": "3D · 360° ko'rish",
+    "badge": "AI · 360°",
+    "title": "Mahsulotni 360° ko'rish",
+    "eyebrow": "Sun'iy intellekt qidiruvi",
+    "home": "Bosh sahifa",
+    "backProduct": "Mahsulot sahifasiga qaytish",
+    "loading": "Sun'iy intellekt mahsulotning turli tomondan olingan rasmlarini qidirmoqda...",
+    "loadingHint": "Bu 10-20 soniya olishi mumkin",
+    "hint": "Rasmni chapga yoki o'ngga torting — mahsulotni aylantirasiz",
+    "hintKeys": "Klaviatura: ← va → tugmalari",
+    "play": "Aylantirish",
+    "pause": "To'xtatish",
+    "frames": "{n} ta rasm topildi",
+    "sourceShop": "Do'kon rasmi",
+    "sourceAi": "AI topgan rasm",
+    "error": "Rasmlarni topib bo'lmadi",
+    "errorText": "Internet qidiruvi vaqtincha ishlamadi. Qayta urinib ko'ring yoki mahsulot sahifasiga o'ting.",
+    "retry": "Qayta qidirish",
+    "fallback": "AI hozircha faqat bitta rasm topdi. Qayta qidirib ko'ring.",
+    "drag": "Tortish",
+    "degree": "{n}°"
+  },
+  "cart": {
+    "title": "Savat va buyurtma",
+    "items": "Mahsulotlar",
+    "qty": "Miqdori",
+    "remove": "O'chirish",
+    "increase": "Ko'paytirish",
+    "decrease": "Kamaytirish",
+    "freeProgress": "Yana {sum} so'm qo'shing, yetkazish tekin bo'ladi",
+    "freeReached": "Yetkazish siz uchun tekin",
+    "promo": "Promokod",
+    "promoPlaceholder": "Promokodni kiriting",
+    "promoApply": "Qo'llash",
+    "promoOk": "Promokod qo'llandi: -{p}%",
+    "promoBad": "Bu promokod topilmadi yoki muddati tugagan",
+    "subtotal": "Mahsulotlar summasi",
+    "discount": "Chegirma",
+    "delivery": "Yetkazish",
+    "free": "Tekin",
+    "total": "Jami",
+    "empty": {
+      "title": "Savatingiz bo'sh",
+      "text": "Katalogdan kerakli qurilmani tanlang.",
+      "cta": "Katalogga o'tish"
+    }
+  },
+  "checkout": {
+    "contact": "Aloqa ma'lumotlari",
+    "name": "Ism va familiya",
+    "phone": "Telefon raqami",
+    "delivery": "Yetkazish manzili",
+    "region": "Viloyat",
+    "regionPlaceholder": "Viloyatni tanlang",
+    "address": "Manzil",
+    "addressPlaceholder": "Shahar, ko'cha, uy, xonadon",
+    "comment": "Izoh (ixtiyoriy)",
+    "payment": "To'lov usuli",
+    "online": "Onlayn to'lash",
+    "onlineHint": "Admin kartasi, QR kod va chek yuklash orqali",
+    "cod": "Kelganda to'lash",
+    "codHint": "Buyurtma cheki ko'rsatiladi, to'lovni kuryerga yetkazilganda qilasiz",
+    "card": "Bank kartasi orqali o'tkazma",
+    "cardHint": "Buyurtmadan so'ng admin kartasi, QR kod va chek yuklash sahifasi ochiladi. O'tkazmani istalgan bank ilovasi orqali qiling.",
+    "alifWarn": "Diqqat: Alif ilovasi orqali to'lov qabul qilinmaydi (Alif = 0). Boshqa ilovadan foydalaning.",
+    "payme": "Payme",
+    "click": "Click",
+    "testMode": "Test rejimi: haqiqiy pul yechilmaydi",
+    "submit": "Buyurtma berish va to'lash",
+    "submitCod": "Buyurtma berish",
+    "processing": "To'lov sahifasiga o'tilmoqda",
+    "processingCod": "Buyurtma rasmiylashtirilmoqda",
+    "processingInstallment": "Bo'lib to'lash buyurtmasi rasmiylashtirilmoqda",
+    "agree": "Buyurtma berish orqali siz foydalanish shartlariga rozilik bildirasiz",
+    "installment": "Bo'lib to'lash",
+    "installmentHint": "{n} oyga, oyiga {sum}",
+    "installmentNote": "Bo'lib to'lash: {n} oy, oyiga {monthly}, jami {total}. Narxga avtomatik ustama qo'shilgan.",
+    "installmentMonthly": "Oylik to'lov",
+    "submitInstallment": "Bo'lib to'lashga buyurtma berish",
+    "jshshir": "JSHSHIR (PINFL)",
+    "jshshirPlaceholder": "14 ta raqam, masalan: 30101990123456",
+    "installmentPlans": "Bo'lib to'lash muddati",
+    "installmentLead": "Muddatni tanlang — narx avtomatik hisoblanadi",
+    "planMonths": "{n} oy",
+    "planFull": "To'liq to'lov",
+    "planPerMonth": "oyiga",
+    "planFullSub": "bir martalik",
+    "planTotal": "Jami: {sum}",
+    "noMarkup": "Ustama yo'q",
+    "fullHint": "To'liq to'lov — ustama yo'q",
+    "fullNote": "To'liq to'lov: ustama yo'q, jami {total}.",
+    "submitFull": "Buyurtma berish",
+    "processingFull": "To'liq to'lov buyurtmasi rasmiylashtirilmoqda"
+  },
+  "errors": {
+    "name": "Ism va familiyangizni kiriting",
+    "phone": "Telefon raqami to'liq emas. Namuna: +998 90 123-45-67",
+    "region": "Viloyatni tanlang",
+    "address": "Yetkazish manzilini kiriting: shahar, ko'cha, uy",
+    "payment": "To'lov usulini tanlang",
+    "paymentFailed": "To'lov amalga oshmadi. Qayta urinib ko'ring yoki boshqa usulni tanlang",
+    "network": "Aloqa uzildi. Internetni tekshirib, qayta urinib ko'ring",
+    "stock": "Omborda faqat {n} ta qoldi. Miqdorni kamaytiring",
+    "generic": "Nimadir xato ketdi. Sahifani yangilab, qayta urinib ko'ring",
+    "installmentUnavailable": "Bu savatda bo'lib to'lash mavjud emas. Barcha mahsulotlar bo'lib to'lashni qo'llab-quvvatlashi va bir xil muddatga ega bo'lishi kerak.",
+    "jshshir": "JSHSHIR 14 ta raqamdan iborat bo'lishi kerak (faqat raqamlar)"
+  },
+  "success": {
+    "title": "Buyurtma qabul qilindi",
+    "text": "Buyurtma raqamingiz: {num}. Tez orada telefon orqali bog'lanamiz.",
+    "cta": "Xaridni davom ettirish",
+    "checking": "Buyurtma holati tekshirilmoqda",
+    "pendingTitle": "To'lov tasdiqlanishi kutilmoqda",
+    "pendingText": "Buyurtma {num} yaratildi. To'lov tasdiqlangach, sizga bog'lanamiz. Agar to'lamagan bo'lsangiz, savatga qaytib qayta urinib ko'ring.",
+    "failedTitle": "Buyurtma bekor qilindi",
+    "failedText": "{num} buyurtmasi to'lanmadi va bekor qilindi. Savatdan qayta buyurtma bering.",
+    "refresh": "Holatni yangilash",
+    "unknownText": "Buyurtma raqami: {num}. Holatni ko'rish uchun buyurtma bergan qurilmangizda oching."
+  },
+  "orders": {
+    "title": "Buyurtmalarim",
+    "sub": "Buyurtmangiz qaysi bosqichda ekanini shu yerda kuzatib boring.",
+    "loading": "Buyurtmalar yuklanmoqda...",
+    "empty": "Hozircha buyurtma yo'q",
+    "emptyText": "Katalogdan kerakli qurilmani tanlab, birinchi buyurtmangizni bering.",
+    "emptyCta": "Katalogga o'tish",
+    "error": "Buyurtmalarni yuklab bo'lmadi",
+    "errorText": "Aloqani tekshirib, qayta urinib ko'ring.",
+    "retry": "Qayta urinish",
+    "statusLabel": "Buyurtma bosqichi",
+    "status": {
+      "collecting": "Yig'ilmoqda",
+      "ready": "Tayyor",
+      "shipping": "Yo'lda",
+      "pickup": "Olib ketish mumkin"
+    },
+    "paid": "To'langan",
+    "pending": "To'lov kutilmoqda",
+    "codPending": "Kuryerga to'lanadi",
+    "payNow": "To'lovni yakunlash",
+    "receipt": "Chekni ko'rish",
+    "cancelled": "Buyurtma bekor qilindi",
+    "installment": "Bo'lib to'lash",
+    "installmentPlan": "{n} oy × {sum}",
+    "fullPay": "To'liq to'lov"
+  },
+  "footer": {
+    "customers": "Xaridorlarga",
+    "shop": "Do'kon",
+    "delivery": "Yetkazish",
+    "payment": "To'lov usullari",
+    "warranty": "Kafolat va qaytarish",
+    "company": "Kompaniya",
+    "about": "Biz haqimizda",
+    "contacts": "Aloqa",
+    "contact": "Bog'lanish",
+    "phone": "Telefon",
+    "rights": "Barcha huquqlar himoyalangan",
+    "help": "Yordam"
+  },
+  "seo": {
+    "homeTitle": "Texnoqurilma: smartfon, audio va aksessuarlar, butun O'zbekiston bo'ylab yetkazish",
+    "homeDesc": "Smartfonlar, naushniklar, aqlli soatlar va aksessuarlar. Onlayn to'lov, butun O'zbekiston bo'ylab yetkazish.",
+    "catalogDesc": "Texnoqurilma katalogi: smartfonlar, audio, aqlli soatlar, smart-home va kompyuter aksessuarlari. Filtrlar, chegirmalar va tez yetkazish."
+  },
+  "regions": [
+    "Toshkent shahri",
+    "Toshkent viloyati",
+    "Andijon viloyati",
+    "Buxoro viloyati",
+    "Farg'ona viloyati",
+    "Jizzax viloyati",
+    "Xorazm viloyati",
+    "Namangan viloyati",
+    "Navoiy viloyati",
+    "Qashqadaryo viloyati",
+    "Qoraqalpog'iston Respublikasi",
+    "Samarqand viloyati",
+    "Sirdaryo viloyati",
+    "Surxondaryo viloyati"
+  ],
+  "colors": {
+    "black": "Qora",
+    "silver": "Kumush"
+  },
+  "demoProducts": {
+    "p1": {
+      "name": "Samsung Galaxy A25 5G smartfoni, 8/256 GB",
+      "short": "6,5 dyuymli Super AMOLED 120 Hz ekran va 5000 mAh batareya",
+      "benefits": [
+        "120 Hz Super AMOLED ekran",
+        "50 MP OIS kamera, 4K video",
+        "5000 mAh va 25 W tezkor zaryad"
+      ],
+      "specs": [
+        [
+          "Ekran",
+          "6,5 dyuym, Super AMOLED, 120 Hz"
+        ],
+        [
+          "Xotira",
+          "8 GB RAM, 256 GB"
+        ],
+        [
+          "Kamera",
+          "50 MP OIS + 8 MP + 2 MP"
+        ],
+        [
+          "Batareya",
+          "5000 mAh, 25 W"
+        ],
+        [
+          "Protsessor",
+          "Exynos 1280"
+        ],
+        [
+          "Aloqa",
+          "5G, Wi-Fi 5, Bluetooth 5.1"
+        ]
+      ]
+    },
+    "p2": {
+      "name": "Anker 323 33 W zaryadlovchi (A2331)",
+      "short": "USB-C 33 W Power Delivery va USB-A portli ixcham adapter",
+      "benefits": [
+        "USB-C 33 W tezkor zaryad",
+        "Bir vaqtda ikkita qurilma",
+        "Sayohat uchun ixcham korpus"
+      ],
+      "specs": [
+        [
+          "Quvvat",
+          "33 W (USB-C)"
+        ],
+        [
+          "Portlar",
+          "1 x USB-C, 1 x USB-A"
+        ],
+        [
+          "Texnologiya",
+          "Power Delivery"
+        ],
+        [
+          "Kiritish",
+          "100–240 V"
+        ],
+        [
+          "Kabel",
+          "Alohida sotiladi"
+        ]
+      ]
+    },
+    "p3": {
+      "name": "Xiaomi Redmi Buds 5 simsiz naushniklari",
+      "short": "12,4 mm drayverli TWS: shovqinni kamaytirish va 40 soatgacha ishlash",
+      "benefits": [
+        "46 dB gacha shovqinni kamaytirish",
+        "G'ilof bilan 40 soatgacha ishlaydi",
+        "Bluetooth 5.3, ikki qurilmaga ulanish"
+      ],
+      "specs": [
+        [
+          "Drayver",
+          "12,4 mm"
+        ],
+        [
+          "Ulanish",
+          "Bluetooth 5.3"
+        ],
+        [
+          "Ishlash vaqti",
+          "40 soatgacha (g'ilof bilan)"
+        ],
+        [
+          "Suvdan himoya",
+          "IP54"
+        ],
+        [
+          "Zaryad",
+          "USB-C"
+        ]
+      ]
+    },
+    "p4": {
+      "name": "Amazfit Bip 5 aqlli soati",
+      "short": "1,91 dyuymli katta ekran, GPS va 120+ sport rejimi",
+      "benefits": [
+        "1,91 dyuymli yorqin displey",
+        "Bluetooth qo'ng'iroqlar va xabarlar",
+        "10 kungacha batareya"
+      ],
+      "specs": [
+        [
+          "Ekran",
+          "1,91 dyuym, TFT"
+        ],
+        [
+          "Batareya",
+          "10 kungacha"
+        ],
+        [
+          "Suvdan himoya",
+          "IP68"
+        ],
+        [
+          "Sensorlar",
+          "Yurak urishi, SpO2"
+        ],
+        [
+          "GPS",
+          "Bor"
+        ],
+        [
+          "Moslik",
+          "Android va iOS"
+        ]
+      ]
+    },
+    "p5": {
+      "name": "Xiaomi Mi Power Bank 3, 10 000 mAh, 22,5 W",
+      "short": "USB-C ikki tomonlama tezkor zaryadli ixcham powerbank",
+      "benefits": [
+        "22,5 W tezkor chiqish",
+        "USB-C va USB-A portlari",
+        "Telefonni 2 martagacha zaryadlaydi"
+      ],
+      "specs": [
+        [
+          "Sig'im",
+          "10 000 mAh (37 Wh)"
+        ],
+        [
+          "Chiqish quvvati",
+          "22,5 W"
+        ],
+        [
+          "Portlar",
+          "USB-C, USB-A"
+        ],
+        [
+          "Kiritish",
+          "USB-C 22,5 W"
+        ],
+        [
+          "O'lcham",
+          "90,5 x 63,9 x 24,3 mm"
+        ]
+      ]
+    },
+    "p6": {
+      "name": "TP-Link Tapo C210 2K Wi-Fi kamerasi",
+      "short": "360° aylanadigan 2K kuzatuv kamerasi, tungi ko'rish bilan",
+      "benefits": [
+        "3 MP 2K aniqlik",
+        "360° gorizontal va 114° vertikal aylanish",
+        "Harakat aniqlash va telefonga bildirishnoma"
+      ],
+      "specs": [
+        [
+          "Aniqlik",
+          "3 MP, 2K (2304 x 1296)"
+        ],
+        [
+          "Ko'rish burchagi",
+          "360° / 114°"
+        ],
+        [
+          "Tungi ko'rish",
+          "9 m gacha"
+        ],
+        [
+          "Xotira",
+          "microSD, 256 GB gacha"
+        ],
+        [
+          "Ulanish",
+          "Wi-Fi 2,4 GHz"
+        ]
+      ]
+    },
+    "p7": {
+      "name": "Logitech M185 simsiz sichqonchasi",
+      "short": "Ixcham va ishonchli simsiz sichqoncha, 12 oygacha batareya",
+      "benefits": [
+        "2,4 GHz barqaror ulanish",
+        "1 yilgacha batareya ishlashi",
+        "Kompakt shakl, o'ng va chap qo'l uchun qulay"
+      ],
+      "specs": [
+        [
+          "Ulanish",
+          "2,4 GHz nano receiver"
+        ],
+        [
+          "Sensor",
+          "1000 DPI"
+        ],
+        [
+          "Batareya",
+          "1 x AA, 12 oygacha"
+        ],
+        [
+          "Tugmalar",
+          "3 ta"
+        ],
+        [
+          "Moslik",
+          "Windows, macOS, Linux"
+        ]
+      ]
+    },
+    "p8": {
+      "name": "Logitech F310 geympadi",
+      "short": "XInput va DirectInput rejimli simli PC geympad",
+      "benefits": [
+        "XInput va DirectInput rejimlari",
+        "Aniq D-pad va tanish tugmalar tartibi",
+        "1,8 m USB kabel, plug-and-play"
+      ],
+      "specs": [
+        [
+          "Ulanish",
+          "USB (1,8 m kabel)"
+        ],
+        [
+          "Moslik",
+          "Windows PC"
+        ],
+        [
+          "Rejimlar",
+          "XInput, DirectInput"
+        ],
+        [
+          "Tugmalar",
+          "10 ta + D-pad"
+        ],
+        [
+          "Kabel",
+          "1,8 m"
+        ]
+      ]
+    }
+  },
+  "templates": {
+    "productDescription": {
+      "headline": "{Mahsulot nomi}: bitta jumlada asosiy foyda",
+      "benefits": "3-5 ta qisqa afzallik. Har biri foydalanuvchiga nima berishini aytadi, xususiyatni emas.",
+      "specs": "Xususiyatlar jadvali: nom va qiymat, birliklar bilan.",
+      "box": "Qutida nima bor",
+      "cta": "Savatga qo'shish"
+    }
+  },
+  "home": {
+    "trust": [
+      "Butun O'zbekistonga yetkazish",
+      "Onlayn to'lov",
+      "Payme va Click",
+      "Uz va Ru tilida xizmat"
+    ],
+    "newTitle": "Yangi kelganlar",
+    "howTitle": "Buyurtma qanday beriladi",
+    "how": [
+      {
+        "t": "Tanlang",
+        "x": "Katalogdan kerakli qurilmani toping."
+      },
+      {
+        "t": "Savatga qo'shing",
+        "x": "Rang va sonini tanlab, savatga qo'shing."
+      },
+      {
+        "t": "To'lang",
+        "x": "Manzilingizni kiriting va onlayn to'lang."
+      },
+      {
+        "t": "Qabul qiling",
+        "x": "Buyurtmani manzilingizda qabul qilasiz."
+      }
+    ],
+    "brandsTitle": "Brendlar",
+    "faqTitle": "Ko'p so'raladigan savollar",
+    "faq": [
+      {
+        "q": "Yetkazish qancha turadi?",
+        "a": "{free_from} so'mdan ortiq buyurtmalarga yetkazish tekin. Undan kam buyurtmalarda narx ({delivery_fee} so'm) savatda ko'rsatiladi."
+      },
+      {
+        "q": "Qanday to'lanadi?",
+        "a": "Onlayn: Payme yoki Click orqali. Karta ma'lumotlaringiz bizda saqlanmaydi."
+      },
+      {
+        "q": "To'lov o'tmasa nima bo'ladi?",
+        "a": "Buyurtma {ttl} daqiqa ichida to'lanmasa bekor qilinadi. Savatdan qayta buyurtma bera olasiz."
+      },
+      {
+        "q": "Kafolat bormi?",
+        "a": "Ha, shartlari Kafolat va qaytarish sahifasida yozilgan."
+      },
+      {
+        "q": "Buyurtma holatini qanday bilaman?",
+        "a": "Aloqa sahifasidagi kanal orqali buyurtma raqamingizni yozing."
+      }
+    ],
+    "ctaTitle": "Savolingiz bormi?",
+    "ctaText": "Yozing, buyurtma tanlashda yordam beramiz.",
+    "ctaBtn": "Aloqa",
+    "ctaTg": "Telegramda yozish"
+  },
+  "contact": {
+    "phone": "Telefon",
+    "telegram": "Telegram",
+    "address": "Manzil",
+    "hours": "Ish vaqti",
+    "empty": "Aloqa ma'lumotlari tez orada qo'shiladi."
+  },
+  "pageError": "Sahifa yuklanmadi. Qayta urinib ko'ring.",
+  "gate": {
+    "title": "Texnoqurilma'ga xush kelibsiz",
+    "sub": "Davom etish uchun hisobingizga kiring.",
+    "tabBuyer": "Haridor",
+    "tabSeller": "Sotuvchi",
+    "login": "Kirish",
+    "register": "Ro'yxatdan o'tish",
+    "name": "Ism-familiya",
+    "phone": "Telefon raqami",
+    "password": "Parol",
+    "passHint": "Kamida 6 belgi",
+    "submitLogin": "Kirish",
+    "submitRegister": "Ro'yxatdan o'tish",
+    "sellerNote": "Sotuvchi hisobini sayt administratori ochadi. Login (telefon) va parolni undan oling.",
+    "pending": "So'rovingiz qabul qilindi. Administrator ruxsat bergach, tizimga kira olasiz.",
+    "err": {
+      "bad_credentials": "Telefon yoki parol noto'g'ri.",
+      "blocked": "Bu hisobga kirish yopilgan. Administrator bilan bog'laning.",
+      "pending": "Hisobingiz ruxsat kutmoqda. Administrator tasdiqlagach kira olasiz.",
+      "wrong_role": "Bu hisob sotuvchi emas. \"Haridor\" bo'limidan kiring.",
+      "wrong_role_seller": "Bu sotuvchi hisobi. \"Sotuvchi\" bo'limidan kiring.",
+      "phone_taken": "Bu telefon raqami ro'yxatdan o'tgan. Kirish bo'limidan kiring.",
+      "validation": "Ma'lumotlarni tekshiring: ism, telefon (+998...) va parol (6+ belgi).",
+      "rate_limited": "Juda ko'p urinish. Birozdan keyin qayta urining.",
+      "generic": "Xatolik yuz berdi. Qayta urinib ko'ring."
+    }
+  },
+  "user": {
+    "menu": "Hisob",
+    "logout": "Chiqish",
+    "orders": "Buyurtmalarim",
+    "sellerPanel": "Sotuvchi paneli",
+    "buyer": "Haridor",
+    "seller": "Sotuvchi"
+  },
+  "advice": {
+    "title": "AI maslahat",
+    "sub": "Qanday qurilma kerakligini yozing — AI saytimizdagi eng mos mahsulotlarni tanlab beradi.",
+    "welcome": "Assalomu alaykum! Qanday qurilma qidiryapsiz? Nomi, vazifasi yoki byudjetni yozing — saytimizdan eng yaxshi variantni topib beraman.",
+    "placeholder": "Masalan: 3,5 mln so'mgacha yaxshi smartfon yoki ish uchun simsiz sichqoncha",
+    "send": "So'rash",
+    "thinking": "AI katalogdan mos mahsulotlarni izlamoqda...",
+    "reset": "Yangi suhbat",
+    "picksLabel": "Saytdagi mos mahsulotlar",
+    "notifiedAdmin": "Bu so'rov adminga Telegram orqali yuborildi.",
+    "errOff": "AI maslahatchi hozircha ulanmagan.",
+    "errRate": "Juda ko'p so'rov yuborildi. Biroz kutib qayta urinib ko'ring.",
+    "errFail": "AI javob bera olmadi. Qayta urinib ko'ring.",
+    "examples": [
+      "3,5 mln gacha yaxshi smartfon tavsiya qil",
+      "Kundalik ish uchun simsiz sichqoncha kerak",
+      "Shovqinni kamaytiradigan simsiz naushnik",
+      "10 000 mAh power bank bormi?"
+    ]
+  }
+}

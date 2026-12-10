@@ -1,0 +1,17 @@
+{
+  "name": "texnoqurilma",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Texnoqurilma: qurilmalar onlayn do'koni (paketsiz Node.js 22 + SQLite)",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "create-admin": "node --disable-warning=ExperimentalWarning scripts/create-admin.js",
+    "backup": "node --disable-warning=ExperimentalWarning scripts/backup-db.js",
+    "fetch-images": "node --disable-warning=ExperimentalWarning scripts/fetch-product-images.js",
+    "pack-data": "node --disable-warning=ExperimentalWarning scripts/pack-data.js"
+  }
+}

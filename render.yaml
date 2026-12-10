@@ -1,0 +1,30 @@
+# Render.com Blueprint.
+# DIQQAT: doimiy disk (disk) faqat pullik tarifda ishlaydi.
+# Render'da: New > Blueprint > GitHub repo'ni tanlang. So'ng BASE_URL va ADMIN_PASSWORD ni kiriting.
+services:
+  - type: web
+    name: texnoqurilma
+    runtime: docker
+    plan: starter          # $7/oy — doimiy ishlaydi, uxlab qolmaydi
+    region: frankfurt
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: BASE_URL
+        sync: false        # https://<xizmat-nomi>.onrender.com
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SEED_DEMO
+        value: "0"
+      - key: DB_PATH
+        value: /app/data/shop.db
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+      - key: ADMIN_EMAIL
+        value: admin@texnoqurilma.uz
+      - key: ADMIN_PASSWORD
+        sync: false        # kuchli parol kiriting
+    disk:
+      name: texnoqurilma-data
+      mountPath: /app/data
+      sizeGB: 2            # $0.25/GB/oy

@@ -1,0 +1,904 @@
+'use strict';
+/* Mahsulotni 360° / 3D ko'rish sahifasi.
+   Faqat do'konning o'z rasmi ishlatiladi — internetdan topilgan begona
+   mahsulot rasmlari hech qachon qo'shilmaydi. Rasmda oldi va orqa ko'rinish
+   yonma-yon qo'yilgan bo'lsa, brauzer ularni ajratadi, fonini olib tashlaydi
+   va haqiqiy 3D prizma yasaydi: oldi yuzi, orqa yuzi va yon tomonlari.
+   Tortganda mahsulot haqiqiy hajmda aylanadi va ikkala tomoni ko'rinadi. */
+
+(function () {
+  const I18N = {
+    uz: {
+      home: 'Bosh sahifa',
+      pageTitle: "Mahsulotni 3D ko'rish",
+      catalog: 'Katalog',
+      product: 'Mahsulot',
+      kicker: "3D · 360° ko'rish",
+      drag: 'Torting',
+      hint: "Sichqoncha yoki barmoq bilan chapga-o'ngga torting — mahsulotni har tomondan ko'rasiz. Yuqoriga-pastga tortsangiz, unga boshqa tomondan qaraysiz.",
+      open: 'Mahsulot sahifasi',
+      loading: 'Mahsulot yuklanmoqda...',
+      searching: "Mahsulotning oldi va orqa ko'rinishi 3D shaklga keltirilmoqda...",
+      ready: "Tayyor — har tomondan aylantiring",
+      notFound: 'Mahsulot topilmadi',
+      notFoundText: 'Katalogga qaytib, boshqa mahsulotni tanlang.',
+      noImage: 'Rasm yuklanmadi',
+      noImageText: "Mahsulot rasmi topilmadi. Birozdan so'ng qayta urinib ko'ring.",
+      error: "Yuklab bo'lmadi",
+      errorText: "Ma'lumotni olishning imkoni bo'lmadi. Sahifani yangilab ko'ring.",
+      stage: "Mahsulotni 3D ko'rinishda, har tomondan aylantirib ko'rish",
+      views: { front: 'Oldi', back: 'Orqa', side: 'Yon', angle: 'Burchak' },
+    },
+    ru: {
+      home: 'Главная',
+      pageTitle: 'Товар в 3D',
+      catalog: 'Каталог',
+      product: 'Товар',
+      kicker: '3D · просмотр 360°',
+      drag: 'Потяните',
+      hint: 'Потяните мышью или пальцем влево-вправо — товар повернётся и покажет все стороны. Тяните вверх-вниз, чтобы посмотреть под другим углом.',
+      open: 'Страница товара',
+      loading: 'Загружаем товар...',
+      searching: 'Готовим объёмный вид товара спереди и сзади...',
+      ready: 'Готово — поворачивайте со всех сторон',
+      notFound: 'Товар не найден',
+      notFoundText: 'Вернитесь в каталог и выберите другой товар.',
+      noImage: 'Изображение не загрузилось',
+      noImageText: 'Фото товара не найдено. Попробуйте обновить страницу.',
+      error: 'Не удалось загрузить',
+      errorText: 'Не получилось получить данные. Обновите страницу.',
+      stage: 'Просмотр товара в 3D со всех сторон',
+      views: { front: 'Спереди', back: 'Сзади', side: 'Сбоку', angle: 'Под углом' },
+    },
+  };
+
+  const hasSavedLang = () => {
+    try { return !!localStorage.getItem('tq_lang'); } catch (e) { return false; }
+  };
+
+  let lang = 'uz';
+  try {
+    const saved = localStorage.getItem('tq_lang');
+    if (saved === 'ru' || saved === 'uz') lang = saved;
+  } catch (e) { /* */ }
+  if (!hasSavedLang() && String(document.documentElement.lang || '').toLowerCase().startsWith('ru')) lang = 'ru';
+
+  const T = I18N[lang] || I18N.uz;
+  const t = (key) => T[key] || key;
+
+  const $ = (s) => document.querySelector(s);
+
+  const els = {
+    homeLabel: $('#homeLabel'),
+    homeBtn: $('#homeBtn'),
+    crumbCatalog: $('#crumbCatalog'),
+    crumbProduct: $('#crumbProduct'),
+    crumbSep: $('#crumbSep'),
+    prodName: $('#prodName'),
+    prodMeta: $('#prodMeta'),
+    prodPrice: $('#prodPrice'),
+    obj: $('#prodObj'),
+    turntable: $('#turntable'),
+    shadow: $('#prodShadow'),
+    stage: $('#stage'),
+    loader: $('#loader'),
+    empty: $('#empty'),
+    emptyTitle: $('#emptyTitle'),
+    emptyText: $('#emptyText'),
+    angle: $('#angle'),
+    angleText: $('#angleText'),
+    viewTag: $('#viewTag'),
+    dragHint: $('#dragHint'),
+    dragText: $('#dragText'),
+    kicker: $('#kicker'),
+    hint: $('#hint'),
+    openProduct: $('#openProduct'),
+    openLabel: $('#openLabel'),
+    catalogLabel: $('#catalogLabel'),
+    toCatalog: $('#toCatalog'),
+    status: $('#status'),
+    statusText: $('#statusText'),
+  };
+
+  /* ---- statik matnlar ---- */
+  document.title = `${t('pageTitle')} | Texnoqurilma`;
+  els.homeLabel.textContent = t('home');
+  els.homeBtn.setAttribute('aria-label', t('home'));
+  els.crumbCatalog.textContent = t('catalog');
+  els.crumbProduct.textContent = t('product');
+  els.kicker.textContent = t('kicker');
+  els.dragText.textContent = t('drag');
+  els.hint.textContent = t('hint');
+  els.openLabel.textContent = t('open');
+  els.catalogLabel.textContent = t('catalog');
+  els.statusText.textContent = t('loading');
+  els.stage.setAttribute('aria-label', t('stage'));
+
+  const slug = (() => {
+    const parts = location.pathname.split('/').filter(Boolean);
+    const i = parts.indexOf('product');
+    return i >= 0 && parts[i + 1] ? decodeURIComponent(parts[i + 1]) : '';
+  })();
+
+  const money = (n) => {
+    const num = Number(n);
+    if (!Number.isFinite(num) || num <= 0) return '';
+    return String(Math.round(num)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+  };
+
+  const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const AUTO_SPEED = 9; // daraja / sekund
+  const BASE_TILT = 7;
+
+  const state = {
+    angle: -28,
+    tilt: BASE_TILT,
+    dragging: false,
+    dragStartX: 0,
+    dragStartY: 0,
+    startAngle: 0,
+    startTilt: BASE_TILT,
+    lastX: 0,
+    lastT: 0,
+    velocity: 0,
+    auto: !REDUCED,
+    ready: false,
+    lastFrame: 0,
+    mode: '', // 'prism' | 'ring' | 'flat'
+    prism: null,
+    frames: null,
+    frameIndex: -1,
+    frontEl: null,
+    bodyEls: [],
+    view: '',
+  };
+
+  function frameAt(angle) {
+    if (!state.frames || state.frames.length < 2) return -1;
+    const a = ((angle % 360) + 360) % 360;
+    let best = -1, bestD = 999;
+    for (let i = 0; i < state.frames.length; i++) {
+      const f = state.frames[i];
+      if (!f.ready) continue;
+      let d = Math.abs(f.angle - a);
+      if (d > 180) d = 360 - d;
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+
+  function applyFrame(photo, body, flat) {
+    if (!photo) return;
+    els.obj.classList.remove('vobj--flat');
+    if (!state.frontEl) buildLayers();
+    state.frontEl.style.backgroundImage = `url("${photo}")`;
+    const bodyImg = body && !flat ? `url("${body}")` : '';
+    for (const el of state.bodyEls) {
+      el.style.backgroundImage = bodyImg;
+      el.style.display = bodyImg ? '' : 'none';
+    }
+    setDepth();
+  }
+
+  function setViewTag(view) {
+    if (!els.viewTag) return;
+    const label = (T.views && T.views[view]) || '';
+    els.viewTag.textContent = label ? `360° · ${label}` : '360°';
+  }
+
+  // Burchakka qarab qaysi tomon ko'rinayotganini aytamiz.
+  function viewAt(angle) {
+    const a = ((angle % 360) + 360) % 360;
+    const d = a > 180 ? 360 - a : a;
+    if (d <= 40) return 'front';
+    if (d >= 140) return 'back';
+    return 'side';
+  }
+
+  function paint() {
+    els.turntable.style.transform =
+      `translate(-50%, -50%) rotateX(${state.tilt.toFixed(2)}deg) rotateY(${state.angle.toFixed(2)}deg)`;
+    const deg = Math.round(((state.angle % 360) + 360) % 360);
+    els.angleText.textContent = deg + '°';
+    const flat = Math.abs(Math.cos((state.angle % 180) * Math.PI / 180));
+    if (els.shadow) {
+      els.shadow.style.transform = `translateX(-50%) scaleX(${(0.72 + 0.28 * flat).toFixed(3)})`;
+      els.shadow.style.opacity = (0.55 + 0.45 * flat).toFixed(3);
+    }
+    if (state.mode === 'ring') {
+      const idx = frameAt(state.angle);
+      if (idx >= 0 && idx !== state.frameIndex) {
+        state.frameIndex = idx;
+        const f = state.frames[idx];
+        applyFrame(f.photo, f.body, f.flat);
+        state.view = f.view;
+        setViewTag(f.view);
+      }
+    } else if (state.mode === 'prism') {
+      const v = viewAt(state.angle);
+      if (v !== state.view) { state.view = v; setViewTag(v); }
+    }
+  }
+
+  /* ---- yagona animatsiya halqasi: avtoaylanish va inersiya ---- */
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = state.lastFrame ? Math.min(64, now - state.lastFrame) : 0;
+    state.lastFrame = now;
+    if (!state.ready || state.dragging || !dt) return;
+
+    if (state.auto) {
+      state.angle += (AUTO_SPEED * dt) / 1000;
+      paint();
+      return;
+    }
+    if (Math.abs(state.velocity) > 0.0004) {
+      state.angle += state.velocity * dt;
+      state.velocity *= Math.pow(0.9, dt / 16.7);
+      paint();
+    } else if (state.velocity) {
+      state.velocity = 0;
+    }
+  }
+
+  function setStatus(text, kind) {
+    els.statusText.textContent = text;
+    els.status.classList.toggle('is-error', kind === 'error');
+    els.status.classList.toggle('is-ok', kind === 'ok');
+  }
+
+  function reset() {
+    state.auto = false;
+    state.velocity = 0;
+    state.angle = 0;
+    state.tilt = BASE_TILT;
+    paint();
+    setStatus(t('ready'), 'ok');
+  }
+
+  /* ---- rasm foni va 3D qatlamlar ---- */
+
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('image_load_failed'));
+      img.src = src;
+    });
+  }
+
+  const toHex = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+  function shade(hex, k) {
+    const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    if (![r, g, b].every((n) => Number.isFinite(n))) return hex;
+    return '#' + toHex(r * k) + toHex(g * k) + toHex(b * k);
+  }
+
+  function cornerColor(px, w, h) {
+    let r = 0, g = 0, b = 0, n = 0;
+    const add = (x, y) => {
+      const o = (y * w + x) * 4;
+      r += px[o]; g += px[o + 1]; b += px[o + 2]; n++;
+    };
+    for (let dy = 0; dy < 3; dy++) {
+      for (let dx = 0; dx < 3; dx++) {
+        add(dx, dy);
+        add(w - 1 - dx, dy);
+        add(dx, h - 1 - dy);
+        add(w - 1 - dx, h - 1 - dy);
+      }
+    }
+    return n ? [r / n, g / n, b / n] : [255, 255, 255];
+  }
+
+  /* Oq (yoki bir xil rangli) fonni chetlardan boshlab olib tashlaymiz.
+     Mahsulot ichidagi oq joylar saqlanadi, chunki ular tashqi fonga ulanmagan.
+     Natijada: shaffof foto, siluet bo'yicha bo'yalgan 3D korpus va rangi. */
+  function cutBackground(img, bgHint) {
+    const nw = img.naturalWidth || img.width;
+    const nh = img.naturalHeight || img.height;
+    if (!nw || !nh) throw new Error('bad_size');
+
+    const MAX = 1000;
+    const k = Math.min(1, MAX / Math.max(nw, nh));
+    const w = Math.max(2, Math.round(nw * k));
+    const h = Math.max(2, Math.round(nh * k));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) throw new Error('no_canvas');
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const image = ctx.getImageData(0, 0, w, h);
+    const px = image.data;
+    const bg = Array.isArray(bgHint) && bgHint.length === 3 ? bgHint : cornerColor(px, w, h);
+    const seen = new Uint8Array(w * h);
+    const stack = [];
+
+    const isBg = (i) => {
+      const o = i * 4;
+      if (px[o + 3] < 16) return true;
+      const r = px[o], g = px[o + 1], b = px[o + 2];
+      if (r < 188 || g < 188 || b < 188) return false;
+      return Math.abs(r - bg[0]) < 36 && Math.abs(g - bg[1]) < 36 && Math.abs(b - bg[2]) < 36;
+    };
+    const push = (x, y) => {
+      if (x < 0 || y < 0 || x >= w || y >= h) return;
+      const i = y * w + x;
+      if (seen[i]) return;
+      if (!isBg(i)) return;
+      seen[i] = 1;
+      stack.push(i);
+    };
+
+    for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+    for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+
+    let removed = 0;
+    while (stack.length) {
+      const i = stack.pop();
+      removed++;
+      px[i * 4 + 3] = 0;
+      const x = i % w, y = (i / w) | 0;
+      push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
+    }
+
+    // Chetlarni yumshatish: shaffof qo'shnisi bor piksellar yarim shaffof bo'ladi.
+    const alphaCopy = new Uint8ClampedArray(px.length);
+    for (let i = 0; i < w * h; i++) alphaCopy[i * 4 + 3] = px[i * 4 + 3];
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const i = y * w + x;
+        const a = alphaCopy[i * 4 + 3];
+        if (!a) continue;
+        if (!alphaCopy[(i - 1) * 4 + 3] || !alphaCopy[(i + 1) * 4 + 3] ||
+          !alphaCopy[(i - w) * 4 + 3] || !alphaCopy[(i + w) * 4 + 3]) {
+          px[i * 4 + 3] = Math.min(a, 168);
+        }
+      }
+    }
+
+    ctx.putImageData(image, 0, 0);
+
+    // Mahsulotning ko'rinadigan chegarasi: ortiqcha bo'sh joy kesiladi.
+    let minX = w, minY = h, maxX = -1, maxY = -1;
+    let cr = 0, cg = 0, cb = 0, cn = 0;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const o = (y * w + x) * 4;
+        const a = px[o + 3];
+        if (a < 24) continue;
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+        if (a > 140) { cr += px[o] * a; cg += px[o + 1] * a; cb += px[o + 2] * a; cn += a; }
+      }
+    }
+    if (maxX < minX || maxY < minY) throw new Error('empty');
+
+    const pad = Math.max(2, Math.round(Math.max(w, h) * 0.02));
+    const sx = Math.max(0, minX - pad);
+    const sy = Math.max(0, minY - pad);
+    const sw = Math.min(w, maxX + pad + 1) - sx;
+    const sh = Math.min(h, maxY + pad + 1) - sy;
+
+    const out = document.createElement('canvas');
+    out.width = sw;
+    out.height = sh;
+    const octx = out.getContext('2d');
+    if (!octx) throw new Error('no_canvas');
+    octx.drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+    const bodyColor = cn ? '#' + toHex(cr / cn) + toHex(cg / cn) + toHex(cb / cn) : '#7f93a8';
+
+    // 3D "korpus": siluet mahsulotning o'z rangidagi gradient bilan to'ldiriladi.
+    const body = document.createElement('canvas');
+    body.width = sw;
+    body.height = sh;
+    const bctx = body.getContext('2d');
+    if (!bctx) throw new Error('no_canvas');
+    const grad = bctx.createLinearGradient(0, 0, sw * 0.4, sh);
+    grad.addColorStop(0, shade(bodyColor, 1.5));
+    grad.addColorStop(0.42, shade(bodyColor, 1.02));
+    grad.addColorStop(0.72, shade(bodyColor, 0.56));
+    grad.addColorStop(1, shade(bodyColor, 0.86));
+    bctx.fillStyle = grad;
+    bctx.fillRect(0, 0, sw, sh);
+    bctx.globalCompositeOperation = 'source-in';
+    bctx.drawImage(out, 0, 0);
+
+    let url = '', bodyUrl = '';
+    try {
+      url = out.toDataURL('image/png');
+      bodyUrl = body.toDataURL('image/png');
+    } catch (e) {
+      throw new Error('tainted');
+    }
+    return { url, bodyUrl, bodyColor, ratio: removed / (w * h), w: sw, h: sh };
+  }
+
+  /* ---- rasm ichidagi oldi/orqa ko'rinishlarni ajratish ---- */
+
+  // Do'kon rasmi ko'pincha mahsulotning oldi va orqasini yonma-yon ko'rsatadi.
+  // Ikkinchi qurilmaning ingichka qorong'i chetini topib, rasmni ikki
+  // panelga ajratamiz. Ajratilmasa — bitta panel bilan ishlaymiz.
+  function splitPanels(img) {
+    const nw = img.naturalWidth || img.width;
+    const nh = img.naturalHeight || img.height;
+    if (!nw || !nh) return null;
+    const k = Math.min(1, 1100 / Math.max(nw, nh));
+    const w = Math.max(2, Math.round(nw * k));
+    const h = Math.max(2, Math.round(nh * k));
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, w, h);
+    const px = ctx.getImageData(0, 0, w, h).data;
+    const bg = cornerColor(px, w, h);
+    const isBgColor = (r, g, b) => {
+      if (r < 186 || g < 186 || b < 186) return false;
+      return Math.abs(r - bg[0]) < 38 && Math.abs(g - bg[1]) < 38 && Math.abs(b - bg[2]) < 38;
+    };
+
+    let minX = w, minY = h, maxX = -1, maxY = -1;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const o = (y * w + x) * 4;
+        if (isBgColor(px[o], px[o + 1], px[o + 2])) continue;
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+    }
+    if (maxX < minX) return null;
+    const bw = maxX - minX + 1;
+    const bh = maxY - minY + 1;
+
+    // Har bir ustun qanchalik qorong'i va o'rtacha qanchalik yorug'
+    const darkFrac = new Float32Array(w);
+    const avgLum = new Float32Array(w);
+    for (let x = minX; x <= maxX; x++) {
+      let dark = 0, n = 0, sum = 0;
+      for (let y = minY; y <= maxY; y++) {
+        const o = (y * w + x) * 4;
+        if (isBgColor(px[o], px[o + 1], px[o + 2])) continue;
+        const l = 0.299 * px[o] + 0.587 * px[o + 1] + 0.114 * px[o + 2];
+        n++;
+        sum += l;
+        if (l < 110) dark++;
+      }
+      darkFrac[x] = n ? dark / n : 1;
+      avgLum[x] = n ? sum / n : 255;
+    }
+
+    // Ikkinchi qurilmaning cheti: ingichka, baland bo'ylab qorong'i ustun,
+    // chap tomoni yorug' (boshqa ko'rinish), o'ng tomoni yorug' (ekran).
+    let seam = -1, bestStep = 0;
+    let x = Math.max(minX, Math.round(minX + bw * 0.2));
+    const limit = Math.min(maxX, Math.round(minX + bw * 0.82));
+    while (x <= limit) {
+      if (darkFrac[x] <= 0.5) { x++; continue; }
+      let e = x;
+      while (e <= maxX && darkFrac[e] > 0.5) e++;
+      const runW = e - x;
+      const inRange = x >= minX + bw * 0.25;
+      const thin = runW <= Math.max(3, bw * 0.09);
+      const leftOk = x - 3 >= minX && darkFrac[x - 3] < 0.35;
+      const rightOk = e + 2 <= maxX && darkFrac[e + 2] < 0.55;
+      if (inRange && thin && leftOk && rightOk) {
+        const step = avgLum[x - 3] - avgLum[x];
+        if (step > bestStep) { bestStep = step; seam = x; }
+      }
+      x = e + 1;
+    }
+    if (bestStep < 40) seam = -1;
+
+    const rects = seam > 0 && seam - minX > bw * 0.2 && maxX - seam > bw * 0.18
+      ? [{ x: minX, w: seam - minX }, { x: seam, w: maxX - seam + 1 }]
+      : [{ x: minX, w: bw }];
+
+    const panels = [];
+    for (const r of rects) {
+      if (r.w < 8) continue;
+      const p = document.createElement('canvas');
+      p.width = r.w;
+      p.height = bh;
+      const pctx = p.getContext('2d');
+      if (!pctx) continue;
+      pctx.drawImage(c, r.x, minY, r.w, bh, 0, 0, r.w, bh);
+      panels.push(p);
+    }
+    return panels.length ? { panels, bg } : null;
+  }
+
+  // Ekranli (oldi) tomon odatda rang-barangroq bo'ladi — shu belgi bo'yicha
+  // qaysi panel oldi ekanini taxmin qilamiz.
+  function screenScore(canvas) {
+    try {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return 0;
+      const w = canvas.width, h = canvas.height;
+      const sx = Math.round(w * 0.25), sy = Math.round(h * 0.22);
+      const sw = Math.max(1, Math.round(w * 0.5)), sh = Math.max(1, Math.round(h * 0.56));
+      const d = ctx.getImageData(sx, sy, sw, sh).data;
+      let sat = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        sat += mx ? (mx - mn) / mx : 0;
+        n++;
+      }
+      return n ? sat / n : 0;
+    } catch (e) { return 0; }
+  }
+
+  async function mirrorImage(url) {
+    const img = await loadImage(url);
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth || img.width;
+    c.height = img.naturalHeight || img.height;
+    const ctx = c.getContext('2d');
+    if (!ctx) throw new Error('no_canvas');
+    ctx.translate(c.width, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(img, 0, 0);
+    return c.toDataURL('image/png');
+  }
+
+  /* ---- 3D prizma: oldi yuzi, orqa yuzi va yon tomonlari ---- */
+
+  function buildPrism(front, back) {
+    els.obj.textContent = '';
+    els.obj.classList.remove('vobj--flat');
+    els.obj.classList.add('vobj--prism');
+    state.bodyEls = [];
+    state.frontEl = null;
+    const face = (cls, url) => {
+      const el = document.createElement('div');
+      el.className = 'vface ' + cls;
+      if (url) el.style.backgroundImage = `url("${url}")`;
+      els.obj.appendChild(el);
+      return el;
+    };
+    state.prism = {
+      arFront: front.w / front.h,
+      arBack: back.w / back.h,
+      color: front.bodyColor || '#8ea6c0',
+      backColor: back.bodyColor || front.bodyColor || '#8ea6c0',
+      el: {
+        front: face('vface--front', front.url),
+        back: face('vface--back', back.url),
+        left: face('vface--side'),
+        right: face('vface--side'),
+        top: face('vface--cap'),
+        bottom: face('vface--cap'),
+      },
+    };
+    state.mode = 'prism';
+    layoutPrism();
+  }
+
+  function layoutPrism() {
+    const p = state.prism;
+    if (!p) return;
+    const bw = els.turntable.clientWidth || 400;
+    const bh = els.turntable.clientHeight || 400;
+    const padK = 0.94;
+    const arMax = Math.max(p.arFront, p.arBack);
+    // Ikkala yuz bir xil balandlikda — aylanganda o'lcham sakramaydi.
+    const H = Math.min(bh * padK, (bw * padK) / arMax);
+    const wf = H * p.arFront;
+    const wb = H * p.arBack;
+    const wc = (wf + wb) / 2;
+    const depth = Math.max(10, Math.min(46, Math.min(wf, wb) * 0.07));
+    const z = depth / 2;
+
+    const face = (el, w, h, tf) => {
+      if (!el) return;
+      el.style.width = Math.round(w) + 'px';
+      el.style.height = Math.round(h) + 'px';
+      el.style.left = Math.round((bw - w) / 2) + 'px';
+      el.style.top = Math.round((bh - h) / 2) + 'px';
+      el.style.transform = tf;
+    };
+
+    face(p.el.front, wf, H, `translateZ(${z}px)`);
+    face(p.el.back, wb, H, `rotateY(180deg) translateZ(${z}px)`);
+
+    const side = (el, sign, col) => {
+      if (!el) return;
+      face(el, depth, H, `translateX(${Math.round((sign * wc) / 2)}px) rotateY(90deg)`);
+      el.style.background = `linear-gradient(90deg, ${shade(col, 0.45)}, ${shade(col, 1)} 46%, ${shade(col, 0.55)})`;
+    };
+    side(p.el.right, 1, p.color);
+    side(p.el.left, -1, p.backColor);
+
+    const cap = (el, sign, col) => {
+      if (!el) return;
+      face(el, wc, depth, `translateY(${Math.round((sign * H) / 2)}px) rotateX(90deg)`);
+      el.style.background = `linear-gradient(180deg, ${shade(col, 0.9)}, ${shade(col, 0.45)})`;
+    };
+    cap(p.el.top, -1, p.color);
+    cap(p.el.bottom, 1, p.color);
+  }
+
+  /* ---- mahsulotning o'z rasmidan model yasash ---- */
+  async function prepareModel(src) {
+    let panels = null, bg = null;
+    try {
+      const img = await loadImage(src);
+      const split = splitPanels(img);
+      if (split) {
+        bg = split.bg;
+        panels = [];
+        for (const cv of split.panels) {
+          try {
+            const cut = cutBackground(await loadImage(cv.toDataURL('image/png')), bg);
+            if (!cut) continue;
+            cut.score = screenScore(cv);
+            if (cut.ratio > 0.1) panels.push(cut);
+          } catch (e) { /* bu panel o'tkazib yuboriladi */ }
+        }
+      }
+    } catch (e) { panels = null; }
+
+    if (!panels || !panels.length) { await prepareSingle(src); return; }
+
+    let front = panels[0];
+    let back = panels[1] || null;
+    if (back && (back.score || 0) > (front.score || 0) * 1.35) {
+      const t = front; front = back; back = t;
+    }
+    if (!back) {
+      try { back = Object.assign({}, front, { url: await mirrorImage(front.url) }); }
+      catch (e) { back = front; }
+    }
+    buildPrism(front, back);
+    reveal();
+  }
+
+  function setDepth() {
+    const width = els.turntable.offsetWidth || 0;
+    const depth = Math.max(16, Math.min(52, width * 0.09));
+    els.obj.style.setProperty('--depth', depth.toFixed(2) + 'px');
+  }
+
+  function buildLayers() {
+    const LAYERS = 15;
+    els.obj.textContent = '';
+    state.bodyEls = [];
+    state.frontEl = null;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < LAYERS; i++) {
+      const p = i / (LAYERS - 1);
+      const layer = document.createElement('div');
+      layer.style.setProperty('--z', (p - 0.5).toFixed(4));
+      if (i === LAYERS - 1) {
+        layer.className = 'vlayer vlayer--front';
+        state.frontEl = layer;
+      } else {
+        layer.className = 'vlayer vlayer--body';
+        // Orqa qatlamlar sal quyuqroq — hajm va soya hissi.
+        layer.style.filter = `brightness(${(0.58 + 0.42 * p).toFixed(3)})`;
+        state.bodyEls.push(layer);
+      }
+      frag.appendChild(layer);
+    }
+    els.obj.appendChild(frag);
+    setDepth();
+  }
+
+  function buildFlat(url) {
+    els.obj.classList.add('vobj--flat');
+    els.obj.textContent = '';
+    state.frontEl = null;
+    state.bodyEls = [];
+    const layer = document.createElement('div');
+    layer.className = 'vlayer vlayer--front';
+    layer.style.backgroundImage = `url("${url}")`;
+    layer.style.setProperty('--z', '0');
+    els.obj.appendChild(layer);
+  }
+
+  function reveal() {
+    if (state.ready) return;
+    state.ready = true;
+    els.loader.hidden = true;
+    els.angle.hidden = false;
+    els.dragHint.hidden = false;
+    els.stage.classList.add('is-ready');
+    paint();
+    setStatus(t('ready'), 'ok');
+  }
+
+  /* ---- Google'dan topilgan tomonlarni tayyorlash ---- */
+  async function prepareFrames(frames) {
+    state.prism = null;
+    state.mode = 'ring';
+    state.frames = frames.map((f) => ({
+      angle: Number(f.angle) || 0,
+      view: f.view || '',
+      photo: '', body: '', flat: true, ready: false,
+    }));
+    for (let i = 0; i < state.frames.length; i++) {
+      const f = state.frames[i];
+      try {
+        const cut = cutBackground(await loadImage(frames[i].url));
+        if (cut.ratio > 0.1) { f.photo = cut.url; f.body = cut.bodyUrl; f.flat = false; }
+      } catch (e) { /* pastdagi zaxira */ }
+      if (!f.photo) { f.photo = frames[i].url; f.body = ''; f.flat = true; }
+      f.ready = true;
+      if (!state.ready) {
+        // Birinchi tayyor kadr darhol ko'rsatiladi, qolganlari fonda tayyorlanadi.
+        state.frameIndex = i;
+        applyFrame(f.photo, f.body, f.flat);
+        reveal();
+      } else {
+        paint();
+      }
+    }
+    paint();
+  }
+
+  async function prepareSingle(src) {
+    state.prism = null;
+    state.mode = 'flat';
+    let cut = null;
+    try { cut = cutBackground(await loadImage(src)); } catch (e) { cut = null; }
+    if (cut && cut.ratio > 0.1) applyFrame(cut.url, cut.bodyUrl, false);
+    else buildFlat(src);
+    reveal();
+  }
+
+  /* ---- mahsulot ma'lumotlari ---- */
+  function renderProduct(p) {
+    const name = (p.name && (p.name[lang] || p.name.uz)) || slug;
+    document.title = `${name} — 3D | Texnoqurilma`;
+    els.prodName.textContent = name;
+    els.prodMeta.textContent = [p.brand, p.sku].filter(Boolean).join(' · ');
+
+    const price = money(p.price);
+    els.prodPrice.innerHTML = price;
+    els.prodPrice.hidden = !price;
+
+    els.openProduct.href = '/product/' + encodeURIComponent(slug);
+    els.crumbProduct.href = '/product/' + encodeURIComponent(slug);
+    els.crumbProduct.textContent = name;
+    els.crumbProduct.hidden = false;
+    els.crumbSep.hidden = false;
+  }
+
+  async function loadProduct() {
+    if (!slug) {
+      showEmpty(t('notFound'), t('notFoundText'));
+      return;
+    }
+    setStatus(t('searching'));
+    try {
+      let data = null;
+      try {
+        const r = await fetch('/api/products/' + encodeURIComponent(slug) + '/360', {
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json' },
+        });
+        if (r.status === 401 || r.status === 403) { location.replace('/'); return; }
+        if (r.ok) data = await r.json();
+      } catch (e) { /* zaxira yo'l pastda */ }
+
+      // 360 endpoint ishlamasa — oddiy mahsulot ro'yxatidan foydalanamiz.
+      if (!data || !data.slug) {
+        const r = await fetch('/api/products', {
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json' },
+        });
+        if (r.status === 401 || r.status === 403) { location.replace('/'); return; }
+        if (!r.ok) throw new Error('http_' + r.status);
+        const list = await r.json();
+        const p = Array.isArray(list) ? list.find((x) => x && x.id === slug) : null;
+        if (!p) { showEmpty(t('notFound'), t('notFoundText')); return; }
+        renderProduct(p);
+        if (!p.image) { showEmpty(t('noImage'), t('noImageText')); return; }
+        await prepareSingle(p.image);
+        return;
+      }
+
+      renderProduct(data);
+      const frames = Array.isArray(data.frames) ? data.frames.filter((f) => f && f.url) : [];
+      if (frames.length > 1) { await prepareFrames(frames); return; }
+      const src = data.image || (frames[0] && frames[0].url) || '';
+      if (!src) { showEmpty(t('noImage'), t('noImageText')); return; }
+      await prepareModel(src);
+    } catch (e) {
+      showEmpty(t('error'), t('errorText'));
+      setStatus(t('error'), 'error');
+    }
+  }
+
+  function showEmpty(title, text) {
+    state.ready = false;
+    els.loader.hidden = true;
+    els.empty.hidden = false;
+    els.emptyTitle.textContent = title;
+    els.emptyText.textContent = text;
+    els.angle.hidden = true;
+    els.dragHint.hidden = true;
+    els.stage.classList.remove('is-dragging');
+  }
+
+  /* ---- tortib aylantirish (sichqoncha / barmoq) ---- */
+  els.stage.addEventListener('pointerdown', (e) => {
+    if (!state.ready) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    state.auto = false;
+    state.velocity = 0;
+    state.dragging = true;
+    state.dragStartX = e.clientX;
+    state.dragStartY = e.clientY;
+    state.startAngle = state.angle;
+    state.startTilt = state.tilt;
+    state.lastX = e.clientX;
+    state.lastT = performance.now();
+    els.stage.classList.add('is-dragging');
+    els.dragHint.hidden = true;
+    try { els.stage.setPointerCapture(e.pointerId); } catch (err) { /* */ }
+    e.preventDefault();
+  });
+
+  els.stage.addEventListener('pointermove', (e) => {
+    if (!state.dragging) return;
+    const dx = e.clientX - state.dragStartX;
+    const dy = e.clientY - state.dragStartY;
+    state.angle = state.startAngle + dx * 0.62;
+    state.tilt = Math.max(-22, Math.min(26, state.startTilt - dy * 0.14));
+
+    const now = performance.now();
+    const dt = Math.max(1, now - state.lastT);
+    state.velocity = (e.clientX - state.lastX) * 0.62 / dt;
+    state.lastX = e.clientX;
+    state.lastT = now;
+    paint();
+    e.preventDefault();
+  });
+
+  const endDrag = () => {
+    if (!state.dragging) return;
+    state.dragging = false;
+    els.stage.classList.remove('is-dragging');
+    const idle = performance.now() - state.lastT;
+    if (REDUCED || idle > 90 || Math.abs(state.velocity) <= 0.0004) state.velocity = 0;
+  };
+  els.stage.addEventListener('pointerup', endDrag);
+  els.stage.addEventListener('pointercancel', endDrag);
+  els.stage.addEventListener('pointerleave', endDrag);
+
+  /* ---- klaviatura ---- */
+  els.stage.addEventListener('keydown', (e) => {
+    if (!state.ready) return;
+    const step = e.shiftKey ? 45 : 15;
+    if (e.key === 'ArrowLeft') { state.auto = false; state.velocity = 0; state.angle -= step; paint(); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { state.auto = false; state.velocity = 0; state.angle += step; paint(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { state.tilt = Math.max(-22, state.tilt - 6); paint(); e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { state.tilt = Math.min(26, state.tilt + 6); paint(); e.preventDefault(); }
+    else if (e.key === 'Home' || e.key === '0') { reset(); e.preventDefault(); }
+  });
+
+  els.stage.addEventListener('dblclick', reset);
+  els.stage.addEventListener('click', () => {
+    try { els.stage.focus({ preventScroll: true }); } catch (e) { /* */ }
+  });
+
+  window.addEventListener('resize', () => {
+    if (state.mode === 'prism') layoutPrism();
+    else if (els.obj.children.length > 1) setDepth();
+  });
+
+  requestAnimationFrame(tick);
+  loadProduct();
+})();

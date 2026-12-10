@@ -1,0 +1,934 @@
+/* Alohida ma'lumot sahifalari: har biri mustaqil HTML, qora-ko'k fon va zamonaviy kartalar. */
+body.is-info-page {
+  padding-bottom: 0;
+  background: transparent;
+  color: var(--on-dark);
+  --accent: #5B8CFF;
+  --accent2: #B05BFF
+}
+
+body.ipage--delivery {
+  --accent: #4C8DFF;
+  --accent2: #19B9D8
+}
+
+body.ipage--payment {
+  --accent: #7C6BFF;
+  --accent2: #C05BFF
+}
+
+body.ipage--warranty {
+  --accent: #35C29A;
+  --accent2: #3D8BFF
+}
+
+body.ipage--about {
+  --accent: #B05BFF;
+  --accent2: #FF6B9D
+}
+
+body.ipage--contacts {
+  --accent: #5B8CFF;
+  --accent2: #B05BFF
+}
+
+body.is-info-page .topbar {
+  font-size: .8rem;
+  letter-spacing: .01em
+}
+
+/* sarlavha */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(5, 10, 32, .96), rgba(5, 10, 32, .82));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(140, 170, 255, .18)
+}
+
+.site-head__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "logo cart" "search search" "lang lang";
+  gap: 10px 12px;
+  align-items: center;
+  padding-top: 10px;
+  padding-bottom: 10px
+}
+
+.site-head__bar>* {
+  min-width: 0
+}
+
+.site-head .logo {
+  grid-area: logo;
+  min-width: 0;
+  color: #fff
+}
+
+.site-head .logo>span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+.site-search {
+  grid-area: search;
+  display: flex;
+  gap: 8px;
+  min-width: 0
+}
+
+.site-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  background: #fff;
+  border-radius: 12px
+}
+
+.site-search .btn {
+  flex: none;
+  color: #fff
+}
+
+.site-head .lang {
+  grid-area: lang;
+  justify-self: start;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  background: #fff
+}
+
+.site-head .lang a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 36px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .82rem;
+  color: var(--ink)
+}
+
+.site-head .lang a[aria-pressed=true] {
+  color: #fff
+}
+
+.site-head .lang a:first-child[aria-pressed=true] {
+  background: var(--g-indigo)
+}
+
+.site-head .lang a:last-child[aria-pressed=true] {
+  background: var(--g-sunset)
+}
+
+.site-cart {
+  grid-area: cart;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600
+}
+
+.site-cart b {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--g-sunset);
+  color: #fff;
+  font-size: .72rem;
+  padding: 0 5px
+}
+
+.site-cart b[hidden] {
+  display: none
+}
+
+.site-nav {
+  border-top: 1px solid rgba(140, 170, 255, .12);
+  background: rgba(255, 255, 255, .035)
+}
+
+.site-nav .wrap {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  scrollbar-width: thin
+}
+
+.site-nav a {
+  flex: none;
+  padding: .55rem 1rem;
+  text-decoration: none;
+  color: #C6D3F7;
+  font-weight: 600;
+  font-size: .88rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background .15s, color .15s, border-color .15s
+}
+
+.site-nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .08)
+}
+
+.site-nav a[aria-current=page] {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(76, 111, 255, .34), rgba(123, 47, 190, .34));
+  border-color: rgba(125, 176, 255, .38)
+}
+
+/* umumiy sahifa */
+.ipage {
+  max-width: 1120px;
+  padding-top: 22px;
+  padding-bottom: 52px
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: .85rem;
+  color: #AEBDE8;
+  margin-bottom: 14px
+}
+
+.crumbs a {
+  color: #AEBDE8;
+  text-decoration: none
+}
+
+.crumbs a:hover {
+  color: #fff;
+  text-decoration: underline
+}
+
+.crumbs svg {
+  opacity: .55
+}
+
+.crumbs b {
+  color: #fff;
+  font-weight: 600
+}
+
+/* hero */
+.ipage__hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 24px;
+  padding: 26px;
+  border-radius: 28px;
+  border: 1px solid rgba(150, 180, 255, .24);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .08);
+  background:
+    radial-gradient(120% 130% at 6% 0%, rgba(76, 63, 214, .52), transparent 56%),
+    radial-gradient(110% 130% at 100% 100%, rgba(194, 37, 92, .26), transparent 58%),
+    linear-gradient(135deg, rgba(9, 17, 46, .95), rgba(11, 28, 78, .86) 55%, rgba(22, 16, 60, .92))
+}
+
+.ipage__hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .5;
+  background-image: linear-gradient(rgba(140, 170, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(140, 170, 255, .07) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: linear-gradient(120deg, #000, transparent 72%);
+  mask-image: linear-gradient(120deg, #000, transparent 72%)
+}
+
+.ipage__hero::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  top: -110px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(125, 176, 255, .32), transparent 66%)
+}
+
+.ipage__hero-main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 13px;
+  align-content: start
+}
+
+.ipage__badge {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .25)
+}
+
+.ipage__badge svg {
+  width: 29px;
+  height: 29px
+}
+
+.eyebrow {
+  margin: 0;
+  color: #C4D4FF;
+  font-weight: 700;
+  font-size: .74rem;
+  letter-spacing: .11em;
+  text-transform: uppercase
+}
+
+.ipage__hero h1 {
+  font-size: clamp(1.9rem, 5.5vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: -.03em;
+  margin: 0;
+  color: #fff
+}
+
+.ipage__lead {
+  margin: 0;
+  color: #D5E0FF;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  max-width: 60ch
+}
+
+.ipage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px
+}
+
+.ipage__facts {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start
+}
+
+.ipage__facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 13px 15px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .075);
+  border: 1px solid rgba(170, 195, 255, .2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px)
+}
+
+.ipage__facts b {
+  font: 600 1.04rem/1.3 var(--f-d);
+  color: #fff
+}
+
+.ipage__facts span {
+  color: #B9C7EE;
+  font-size: .8rem;
+  line-height: 1.35
+}
+
+/* asosiy matn */
+.ipage__layout {
+  margin-top: 24px
+}
+
+.ipage__body {
+  margin: 0;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fff, #F5F8FF);
+  color: var(--ink);
+  --mute: #58557A;
+  border: 1px solid rgba(255, 255, 255, .65);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .34)
+}
+
+.ipage__body h2 {
+  position: relative;
+  padding-left: 16px;
+  margin: 30px 0 10px;
+  font-size: 1.24rem;
+  line-height: 1.25;
+  color: #1A1B45;
+  scroll-margin-top: 150px
+}
+
+.ipage__body h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .14em;
+  bottom: .14em;
+  width: 4px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--accent), var(--accent2))
+}
+
+.ipage__body h2:first-child {
+  margin-top: 0
+}
+
+.ipage__body p {
+  line-height: 1.75;
+  color: #3E4063;
+  margin: 0
+}
+
+.ipage__body p+p {
+  margin-top: 12px
+}
+
+.ipage__body ul {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+  display: grid;
+  gap: 9px
+}
+
+.ipage__body li {
+  position: relative;
+  padding-left: 27px;
+  line-height: 1.6;
+  color: #3E4063
+}
+
+.ipage__body li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .48em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 0 4px rgba(76, 111, 255, .12)
+}
+
+.ipage__body a {
+  color: #3554E0
+}
+
+.ipage__body .contactcard a {
+  color: #3554E0
+}
+
+.ipage__contact-empty {
+  margin: 0;
+  color: #D3DDFF;
+  font-size: .92rem
+}
+
+/* FAQ va yordam bo'limlari */
+.ipage__section {
+  margin-top: 26px;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .055);
+  border: 1px solid rgba(140, 170, 255, .2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px)
+}
+
+.ipage__section-head {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px
+}
+
+.ipage__section-head h2 {
+  color: #fff;
+  font-size: 1.3rem
+}
+
+.ipage__faqsec .faq {
+  max-width: 900px
+}
+
+.ipage__help {
+  margin-top: 26px;
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(140, 170, 255, .22);
+  background:
+    radial-gradient(100% 140% at 0% 0%, rgba(76, 111, 255, .3), transparent 55%),
+    linear-gradient(135deg, rgba(14, 28, 72, .82), rgba(42, 22, 88, .72))
+}
+
+.ipage__help h2 {
+  color: #fff;
+  font-size: 1.28rem
+}
+
+.ipage__help p {
+  color: #BDCAEF;
+  margin-top: 6px;
+  max-width: 58ch;
+  line-height: 1.6
+}
+
+.ipage__help-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-content: center
+}
+
+.ipage__cta {
+  margin-top: 26px
+}
+
+.ipage__cta p {
+  max-width: 60ch
+}
+
+.ipage__pagechips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(140, 170, 255, .16)
+}
+
+.ipage__pagechips a {
+  padding: .55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 170, 255, .24);
+  background: rgba(255, 255, 255, .05);
+  color: #D6E0FF;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .84rem
+}
+
+.ipage__pagechips a:hover {
+  background: rgba(255, 255, 255, .11);
+  color: #fff
+}
+
+/* aloqa sahifasi: ma'lumotlar + forma */
+.ipage__contact {
+  margin-top: 26px;
+  border-radius: 26px;
+  border: 1px solid rgba(140, 170, 255, .24);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 150% at 0% 0%, rgba(76, 63, 214, .38), transparent 58%),
+    linear-gradient(135deg, rgba(11, 24, 66, .9), rgba(30, 18, 72, .82));
+  box-shadow: 0 24px 55px rgba(0, 0, 0, .4)
+}
+
+.ipage__contact-grid {
+  display: grid;
+  gap: 24px;
+  padding: 24px
+}
+
+.ipage__contact-side {
+  display: grid;
+  gap: 12px;
+  align-content: start
+}
+
+.ipage__contact-side h2 {
+  color: #fff;
+  font-size: 1.4rem
+}
+
+.ipage__contact-lead {
+  margin: 0;
+  color: #C6D2F4;
+  line-height: 1.65;
+  max-width: 48ch
+}
+
+.ctiles {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px
+}
+
+.ctile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(170, 195, 255, .18);
+  transition: background .15s, transform .15s
+}
+
+a.ctile:hover {
+  background: rgba(255, 255, 255, .12);
+  transform: translateY(-1px)
+}
+
+.ctile__ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff
+}
+
+.ctile__ic svg {
+  width: 20px;
+  height: 20px
+}
+
+.ctile__txt {
+  display: grid;
+  gap: 1px;
+  min-width: 0
+}
+
+.ctile__txt span {
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #AEBDE8;
+  font-weight: 700
+}
+
+.ctile__txt b {
+  font-weight: 600;
+  font-size: .94rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere
+}
+
+.cform {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 20px 46px rgba(0, 0, 0, .38)
+}
+
+.cform__head {
+  display: grid;
+  gap: 7px
+}
+
+.cform .eyebrow {
+  color: #5B5F87
+}
+
+.cform h2 {
+  color: #141233;
+  font-size: 1.32rem
+}
+
+.cform__head p {
+  color: #58557A;
+  font-size: .93rem;
+  line-height: 1.55
+}
+
+.cform__grid {
+  display: grid;
+  gap: 12px
+}
+
+.cform__field {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: .86rem;
+  color: #2C2B4D
+}
+
+.cform__field em {
+  color: #D6336C;
+  font-style: normal
+}
+
+.cform__field small {
+  font-weight: 500;
+  color: #7A7D9E;
+  font-size: .78rem
+}
+
+.cform__field input,
+.cform__field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: .7rem .85rem;
+  border: 1.5px solid #C7D2F2;
+  border-radius: 12px;
+  background: #F7F9FF;
+  color: #141233;
+  font: 500 .96rem var(--f-b);
+  transition: border-color .15s, box-shadow .15s, background .15s
+}
+
+.cform__field textarea {
+  min-height: 118px;
+  resize: vertical;
+  line-height: 1.55
+}
+
+.cform__field input:focus,
+.cform__field textarea:focus {
+  outline: 0;
+  border-color: #4C6FFF;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(76, 111, 255, .16)
+}
+
+.cform__field.invalid input,
+.cform__field.invalid textarea {
+  border-color: #D6336C;
+  box-shadow: 0 0 0 4px rgba(214, 51, 108, .12)
+}
+
+.cform__field--full {
+  grid-column: 1/-1
+}
+
+.cform__hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none
+}
+
+.cform__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px
+}
+
+.cform__status {
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #58557A;
+  min-height: 1.35em
+}
+
+.cform__status.is-ok {
+  color: #0F7B3F
+}
+
+.cform__status.is-bad {
+  color: #B21E4B
+}
+
+.cform__privacy {
+  margin: 0;
+  font-size: .77rem;
+  line-height: 1.5;
+  color: #7A7D9E
+}
+
+/* afsonaviy contactcard (eski bloklar uchun) */
+.contactcard {
+  margin: 0;
+  display: grid;
+  gap: 10px
+}
+
+.contactcard div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  border-top: 1px solid rgba(140, 170, 255, .22);
+  padding-top: 10px
+}
+
+.contactcard div:first-child {
+  border-top: 0;
+  padding-top: 0
+}
+
+.contactcard dt {
+  font-weight: 600;
+  min-width: 7rem
+}
+
+.contactcard dd {
+  margin: 0
+}
+
+/* footer */
+.site-foot {
+  margin-top: 36px
+}
+
+.site-foot__tag {
+  margin-top: 10px;
+  color: #C9D0DC;
+  max-width: 34ch
+}
+
+.site-foot .copy {
+  margin-top: 24px
+}
+
+@media (max-width: 767px) {
+  .footer ul {
+    gap: 0
+  }
+
+  .footer li>a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 2px 0
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px
+  }
+
+  .crumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px
+  }
+}
+
+@media (max-width:639px) {
+  .site-head .logo {
+    font-size: clamp(.78rem, 3.6vw, 1.05rem)
+  }
+}
+
+@media (min-width:640px) {
+  .site-head__bar {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "logo search lang cart";
+    gap: 12px
+  }
+
+  .site-head .lang {
+    justify-self: auto
+  }
+
+  .ipage__facts {
+    grid-template-columns: repeat(3, 1fr)
+  }
+
+  .cform__grid {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .ipage__help {
+    grid-template-columns: 1fr auto;
+    align-items: center
+  }
+}
+
+@media (min-width:900px) {
+  .site-head__bar {
+    gap: 18px
+  }
+
+  .ipage {
+    padding-top: 28px
+  }
+
+  .ipage__hero {
+    padding: 34px
+  }
+
+  .ipage__hero.has-facts {
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, .65fr);
+    align-items: center
+  }
+
+  .ipage__facts {
+    grid-template-columns: 1fr
+  }
+
+  .ipage__layout {
+    margin-top: 28px
+  }
+
+  .ipage__body {
+    padding: 32px
+  }
+
+  .ipage__contact-grid {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: start;
+    padding: 30px
+  }
+
+  .cform {
+    padding: 26px
+  }
+
+  .site-foot .cols {
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr
+  }
+
+  .site-foot .copy {
+    margin-top: 28px
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .site-head {
+    backdrop-filter: none
+  }
+
+  .ipage__facts li,
+  .ipage__section {
+    backdrop-filter: none
+  }
+}

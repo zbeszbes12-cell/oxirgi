@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><body><pre id="out">measuring</pre>
+<script>
+function cornerColor(px, w, h) {
+  let r = 0, g = 0, b = 0, n = 0;
+  const add = (x, y) => { const o = (y * w + x) * 4; r += px[o]; g += px[o + 1]; b += px[o + 2]; n++; };
+  for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) { add(dx, dy); add(w - 1 - dx, dy); add(dx, h - 1 - dy); add(w - 1 - dx, h - 1 - dy); }
+  return n ? [r / n, g / n, b / n] : [255, 255, 255];
+}
+function run(img) {
+  const nw = img.naturalWidth, nh = img.naturalHeight;
+  const k = Math.min(1, 1100 / Math.max(nw, nh));
+  const w = Math.round(nw * k), h = Math.round(nh * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(img, 0, 0, w, h);
+  const px = ctx.getImageData(0, 0, w, h).data;
+  const bg = cornerColor(px, w, h);
+  const isBg = (i) => { const o = i * 4; if (px[o + 3] < 16) return true; const r = px[o], g = px[o + 1], b = px[o + 2]; if (r < 186 || g < 186 || b < 186) return false; return Math.abs(r - bg[0]) < 38 && Math.abs(g - bg[1]) < 38 && Math.abs(b - bg[2]) < 38; };
+  const mask = new Uint8Array(w * h); const stack = [];
+  const push = (x, y) => { if (x < 0 || y < 0 || x >= w || y >= h) return; const i = y * w + x; if (mask[i]) return; if (!isBg(i)) return; mask[i] = 1; stack.push(i); };
+  for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+  for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+  while (stack.length) { const i = stack.pop(); const x = i % w, y = (i / w) | 0; push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1); }
+  // column coverage
+  const cov = new Float32Array(w); const y0 = Math.round(h * 0.05), y1 = Math.round(h * 0.95);
+  for (let x = 0; x < w; x++) { let n = 0; for (let y = y0; y < y1; y++) if (!mask[y * w + x]) n++; cov[x] = n / (y1 - y0); }
+  const runs = []; let s = -1;
+  for (let x = 0; x < w; x++) { const empty = cov[x] < 0.02; if (empty && s < 0) s = x; if (!empty && s >= 0) { runs.push([s, x - 1]); s = -1; } }
+  if (s >= 0) runs.push([s, w - 1]);
+  const inner = runs.filter(([a, b]) => a > w * 0.12 && b < w * 0.88);
+  let seam = -1;
+  if (inner.length) { inner.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0])); seam = Math.round((inner[0][0] + inner[0][1]) / 2); }
+  const parts = seam > 0 ? [[0, seam], [seam + 1, w]] : [[0, w]];
+  const boxes = parts.map(([x0, x1]) => {
+    let minX = x1, minY = h, maxX = -1, maxY = -1;
+    for (let y = 0; y < h; y++) for (let x = x0; x < x1; x++) { if (mask[y * w + x]) continue; if (x < minX) minX = x; if (y < minY) minY = y; if (x > maxX) maxX = x; if (y > maxY) maxY = y; }
+    return { x0, x1, minX, minY, maxX, maxY, w: maxX - minX + 1, h: maxY - minY + 1, ar: +((maxX - minX + 1) / (maxY - minY + 1)).toFixed(3) };
+  });
+  return { img: [nw, nh], scaled: [w, h], bg: bg.map(Math.round), seam, runs, boxes };
+}
+const img = new Image();
+img.onload = () => { document.getElementById('out').textContent = 'JSON:' + JSON.stringify(run(img)); };
+img.onerror = () => { document.getElementById('out').textContent = 'JSON:{"error":"load"}'; };
+img.src = new URLSearchParams(location.search).get('src') || '/data/uploads/qimg-c7a1a68cdaf74f84394d.jpg';
+</script>
