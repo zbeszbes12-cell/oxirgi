@@ -223,4 +223,5 @@ Savdogar AI bilan mahsulot qo'shayotganda AI rasm haqida so'raydi: o'zi yuklaydi
 - Jarayon xotirada (30 daqiqa); `/cancel` yoki ✖ tugmasi bilan bekor qilinadi.
 #   s a v d o _ s a y t  
  #   s a v d o _ s a y t  
+ #   o x i r g i  
  
